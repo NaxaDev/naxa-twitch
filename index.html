@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naxa · Streamer venezolano de Valorant</title>
+<meta name="claude:search" content="Página personal de un streamer venezolano de Valorant en Twitch. Presenta quién es con foto, el horario semanal de directos con la hora convertida a la zona del visitante, los juegos con sus logos, las herramientas de stream y aim, y enlaces a Twitch, X, Discord y TikTok con sus logos. Estilo en blanco y negro sobre un fondo animado de líneas topográficas, con modo día y noche, con un arma de Valorant girando en la portada, barra de navegación y menú móvil, tipo landing de creador de contenido.">
+<meta name="description" content="Naxa, streamer venezolano en Twitch. Quién soy, horarios de directo, herramientas que uso y comunidad en Discord.">
+<meta name="theme-color" content="#000000" id="color-tema">
+<script>try{if(localStorage.getItem("naxa-modo")==="dia"){document.documentElement.dataset.modo="dia";document.getElementById("color-tema").content="#f4f3ef"}}catch(e){}</script>
+<meta property="og:title" content="Naxa · Streamer venezolano de Valorant">
+<meta property="og:description" content="Horario de directos, setup y comunidad de Naxa en Twitch.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23fff' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Color por sección (se funde al hacer scroll) ===== */
+@property --acento{syntax:'<color>';inherits:true;initial-value:#ffffff}
+html{--acento:#ffffff;transition:--acento 1100ms cubic-bezier(.45,0,.2,1)}
+html[data-tema="amarillo"]{--acento:#ffd21f}
+html[data-tema="morado"]{--acento:#c896ff}
+:root{
+  color-scheme:dark;
+  /* ===== Paleta "Topográfico" (colores del video de fondo) ===== */
+  --bg:#000;
+  --inv:#000;          /* texto sobre botones blancos */
+  --solido:#000;       /* fondos de iconos */
+  --base:0 0 0;        /* velos y sombras */
+  --sobre-acento:#000;
+  --surface:rgba(12,12,12,.82);
+  --surface-2:rgba(28,28,28,.92);
+  --text:#f5f5f5;
+  --muted:#a8a8a8;
+  --blanco:#fff;
+  --claro:#d8d8d8;
+  --gris:#7a7a7a;
+  --line:#2e2e2e;
+  --line-2:#4a4a4a;
+  --radius:16px;
+  --nav-h:60px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+  /* ===== Movimiento ===== */
+  --ease-out:cubic-bezier(.23,1,.32,1);        /* entradas y respuestas */
+  --ease-in-out:cubic-bezier(.77,0,.175,1);    /* cosas que se mueven en pantalla */
+  --ease-drawer:cubic-bezier(.32,.72,0,1);     /* menú móvil */
+  --rapido:160ms;
+  --medio:220ms;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{font-size:87.5%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg);color:var(--text);
+  font:400 1rem/1.6 var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  text-shadow:0 1px 8px rgb(var(--base) / .85);
+}
+body.menu-abierto{overflow:hidden}
+a,button{touch-action:manipulation}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blanco);outline-offset:3px;border-radius:8px}
+.icono{width:1.15em;height:1.15em;flex:none;fill:currentColor}
+.saltar{position:absolute;left:1rem;top:-100px;z-index:100;background:var(--blanco);color:var(--inv);padding:.6rem 1rem;border-radius:10px;font-weight:600;text-shadow:none}
+.saltar:focus{top:.75rem}
+
+.bg-video{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;z-index:-2}
+.tinte{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--acento);mix-blend-mode:multiply}
+.velo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(var(--base) / .6),rgb(var(--base) / .72))}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:1.5rem}
+section{padding:clamp(2.75rem,6vw,4.5rem) 0}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:.8rem}
+.kicker::before{content:"";width:1.6rem;height:2px;border-radius:2px;background:var(--acento)}
+
+/* ===== Barra de navegación ===== */
+.barra{position:sticky;top:0;z-index:50;height:var(--nav-h);border-bottom:1px solid transparent;transition:border-color var(--medio) ease}
+.barra::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(var(--base) / .5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color var(--medio) ease}
+.barra.pegado{border-color:var(--line)}
+.barra.pegado::before,body.menu-abierto .barra::before{background:rgb(var(--base) / .92)}
+.barra .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font:800 1.35rem var(--display);text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;flex:none}
+.logo::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--blanco);transform:rotate(45deg);transition:transform 500ms var(--ease-in-out)}
+.enlaces{position:relative;display:flex;align-items:center;gap:.15rem;list-style:none;padding:0}
+.enlaces a{position:relative;z-index:1;display:block;text-decoration:none;color:var(--muted);font-weight:500;padding:.5rem .85rem;border-radius:99px;transition:color var(--medio) ease}
+.enlaces a.activo{color:var(--sobre-acento);text-shadow:none}
+.indicador{position:absolute;left:0;top:50%;height:2.4rem;width:0;margin-top:-1.2rem;border-radius:99px;background:var(--acento);opacity:0;transition:transform 300ms var(--ease-in-out),width 300ms var(--ease-in-out),opacity var(--medio) ease;pointer-events:none}
+.der{display:flex;align-items:center;gap:.6rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.5rem;flex:none;min-height:44px;padding:.5rem 1.1rem;border-radius:99px;background:var(--blanco);color:var(--inv);font-weight:600;text-decoration:none;text-shadow:none;transition:transform var(--rapido) var(--ease-out),box-shadow var(--medio) ease}
+.nav-cta .vivo-punto{display:none;width:.5rem;height:.5rem;border-radius:50%;background:#ff3b3b}
+.nav-cta.vivo .vivo-punto{display:block;animation:pulso 1.4s ease-in-out infinite}
+.hamburguesa{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;place-items:center;flex:none;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
+.hamburguesa span,.hamburguesa span::before,.hamburguesa span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform 260ms var(--ease-in-out),background-color 120ms ease}
+.hamburguesa span::before,.hamburguesa span::after{content:"";position:absolute;left:0}
+.hamburguesa span::before{top:-6px}.hamburguesa span::after{top:6px}
+.hamburguesa[aria-expanded="true"] span{background:transparent}
+.hamburguesa[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.hamburguesa[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.4rem;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);background:rgb(var(--base) / .45);transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease,background-color var(--medio) ease,box-shadow var(--medio) ease}
+.btn.principal{background:var(--blanco);border-color:var(--blanco);color:var(--inv);text-shadow:none}
+.btn:active,.nav-cta:active,.hamburguesa:active,.red:active,.tarjeta a:active{transform:scale(.97)}
+
+/* ===== Portada: Sobre mí ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding-top:clamp(2.5rem,6vw,4.5rem)}
+.hero-texto>*{animation:subir 700ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+.perfil{animation:aparecer 900ms var(--ease-out) backwards;animation-delay:200ms}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes aparecer{from{opacity:0;transform:scale(.96)}}
+.estado{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);padding:.45rem 1rem;border-radius:99px;font-weight:600;font-size:.95rem}
+.punto{width:.6rem;height:.6rem;border-radius:50%;background:var(--gris);flex:none}
+.estado.vivo{border-color:var(--blanco)}
+.estado.vivo .punto{background:#ff3b3b;animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,59,59,.6)}70%{box-shadow:0 0 0 .45rem rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;margin:1.25rem 0 1.1rem;color:var(--blanco)}
+.hero h1 .brillo{background:linear-gradient(100deg,var(--blanco) 20%,var(--gris) 50%,var(--blanco) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:brillo 6s var(--ease-in-out) infinite alternate}
+@keyframes brillo{from{background-position:0% 0}to{background-position:100% 0}}
+.bio{color:var(--claro);font-size:1.05rem;max-width:60ch;text-wrap:pretty}
+.bio+.bio{margin-top:.9rem}
+.bio strong{color:var(--blanco);font-weight:600}
+.datos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;padding:0;list-style:none}
+.datos li{display:inline-flex;align-items:center;gap:.45rem;background:var(--surface);border:1px solid var(--line);padding:.35rem .85rem;border-radius:99px;font-size:.92rem}
+.datos .icono{width:1rem;height:1rem;opacity:.85}
+.botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+/* Foto de perfil circular con anillo */
+.perfil{position:relative;justify-self:end;width:min(100%,340px);aspect-ratio:1;display:grid;place-items:center}
+.perfil::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);filter:blur(30px);z-index:-1}
+.anillo{position:absolute;inset:0;width:100%;height:100%;animation:girar 60s linear infinite;pointer-events:none}
+.anillo circle{fill:none;stroke:rgba(255,255,255,.45);stroke-width:.35;stroke-dasharray:.6 1.8;stroke-linecap:round}
+.anillo circle+circle{stroke:rgba(255,255,255,.15);stroke-dasharray:none;stroke-width:.2}
+@keyframes girar{to{transform:rotate(360deg)}}
+.foto{position:relative;width:82%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1c1c1c,#050505 70%);box-shadow:0 0 0 6px var(--solido),0 0 0 8px var(--blanco),0 30px 80px rgb(var(--base) / .75);transition:box-shadow var(--medio) ease}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 70%;filter:brightness(1.3) contrast(1.06) saturate(.95);transform:scale(1.18);transform-origin:62% 62%;transition:transform 600ms var(--ease-out)}
+.foto .inicial{font:800 clamp(5rem,14vw,8rem)/1 var(--display);color:var(--blanco)}
+.foto .aviso{position:absolute;bottom:18%;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted)}
+.etiqueta-foto{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;background:var(--blanco);color:var(--inv);text-shadow:none;font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:99px;box-shadow:0 0 0 4px var(--solido);text-decoration:none;transition:transform var(--rapido) var(--ease-out)}
+.etiqueta-foto:active{transform:translateX(-50%) scale(.97)}
+.etiqueta-foto .icono{width:1rem;height:1rem}
+.etiqueta-foto .vivo-punto{display:none;width:.5rem;height:.5rem;border-radius:50%;background:#fff}
+.perfil.vivo .foto{box-shadow:0 0 0 6px var(--solido),0 0 0 8px #ff3b3b,0 0 50px rgba(255,59,59,.35),0 30px 80px rgb(var(--base) / .75)}
+.perfil.vivo .etiqueta-foto{background:#ff3b3b;color:#fff}
+.perfil.vivo .etiqueta-foto .vivo-punto{display:block;animation:pulso 1.4s ease-in-out infinite}
+
+/* ===== Aparición al hacer scroll (escalonada) ===== */
+/* los títulos usan transición; las tarjetas usan animación para no pisar sus propios efectos de hover */
+.reveal>*{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
+.reveal.visible>*{opacity:1;transform:none}
+.reveal:not(.visible) .escalonar>*{opacity:0}
+.reveal.visible .escalonar>*{animation:subir 650ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 55ms + 120ms)}
+
+/* ===== Horario ===== */
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
+.dia{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem .85rem;min-height:10.5rem;display:flex;flex-direction:column;gap:.35rem}
+.dia h3{font:600 .95rem var(--body);color:var(--muted);letter-spacing:0}
+.dia .hora{font:700 1.35rem var(--display);color:var(--acento);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dia .local{font-size:.8rem;color:var(--claro);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dia .titulo{font-size:.92rem;line-height:1.35}
+.dia .plat{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--muted);margin-top:auto}
+.dia .plat .icono{width:.9rem;height:.9rem}
+.dia.libre{background:transparent;border-style:dashed}
+.dia.libre h3,.dia.libre .titulo{color:var(--gris)}
+.dia.quizas{border-style:dashed;border-color:var(--line-2);background:rgb(var(--base) / .6)}
+.etiqueta{align-self:flex-start;font-size:.72rem;font-weight:600;padding:.1rem .55rem;border-radius:99px;background:rgba(255,255,255,.14);color:var(--blanco)}
+.dia.hoy{border-color:var(--acento);background:var(--surface-2)}
+.dia.hoy h3{color:var(--acento)}
+.dia.hoy h3::after{content:" · hoy";font-weight:500}
+.proximo{margin-top:1.4rem;color:var(--muted)}
+.proximo strong{color:var(--text)}
+.cuenta{display:inline-block;margin-left:.5rem;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--acento);color:var(--acento);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nota{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+
+/* ===== Contenido ===== */
+.grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grupo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.grupo h3{font:600 .85rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.items{display:grid;gap:.6rem}
+.item{display:flex;align-items:center;gap:.85rem;min-height:56px;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600}
+.item .marca{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none}
+.item .marca .icono,.item .marca img{width:20px;height:20px}
+.item img.wordmark{height:22px;width:auto}
+.item small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.idioma{font:700 .75rem var(--display);letter-spacing:.02em}
+
+/* ===== Setup ===== */
+.sub{font:600 .85rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .9rem}
+.sub:first-of-type{margin-top:0}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem}
+.tarjeta{position:relative;display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:border-color var(--medio) ease,background-color var(--medio) ease}
+.tarjeta .cabeza{display:flex;align-items:center;gap:.85rem}
+.tarjeta .marca{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none;transition:transform var(--medio) var(--ease-out)}
+.tarjeta .marca .icono,.tarjeta .marca img{width:24px;height:24px}
+.tarjeta h3{font-size:1.2rem}
+.tarjeta h3 a{text-decoration:none;display:inline-block;transition:transform var(--rapido) var(--ease-out)}
+.tarjeta h3 a::before{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.tarjeta .flecha{position:absolute;top:1.25rem;right:1.25rem;width:18px;height:18px;color:var(--gris);transition:transform var(--medio) var(--ease-out),color var(--medio) ease}
+.tarjeta p{color:var(--muted);font-size:.97rem}
+
+/* ===== Redes ===== */
+.redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.8rem}
+.red{display:flex;align-items:center;gap:.9rem;min-height:72px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem;text-decoration:none;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
+.red .marca{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none;transition:background-color var(--medio) ease,color var(--medio) ease,border-color var(--medio) ease}
+.red .marca .icono{width:22px;height:22px}
+.red .nombre{font-weight:600;display:block}
+.red .usuario{color:var(--muted);font-size:.9rem;display:block;overflow-wrap:anywhere}
+.red .flecha{margin-left:auto;width:18px;height:18px;color:var(--gris);flex:none;transition:transform var(--medio) var(--ease-out),color var(--medio) ease}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.92rem;background:rgb(var(--base) / .55)}
+footer{padding-top:3rem}
+footer a{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;min-height:44px;transition:color var(--medio) ease}
+
+/* ===== Vandal girando en 3D (dos caras) ===== */
+/* mix-blend-mode: screen hace que el negro de las imágenes sea transparente y se vea el fondo */
+.arma{grid-column:1/-1;position:relative;height:clamp(150px,20vw,270px);margin-top:-.5rem;display:grid;place-items:center;perspective:1400px;pointer-events:none}
+.arma::before,.arma::after{content:"";position:absolute;top:50%;height:1px;width:16%;background:linear-gradient(90deg,transparent,var(--acento));opacity:.5}
+.arma::before{left:0}.arma::after{right:0;transform:scaleX(-1)}
+.flota{width:min(70%,760px);aspect-ratio:1968/560;animation:flotar 5s ease-in-out infinite}
+.giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:girar-arma 14s cubic-bezier(.65,0,.35,1) infinite}
+.giro img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(40,170,255,.45)) drop-shadow(0 18px 24px rgba(0,0,0,.6));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.giro .atras{transform:rotateY(180deg)}
+@keyframes girar-arma{0%{transform:rotateY(-14deg)}38%{transform:rotateY(14deg)}50%{transform:rotateY(166deg)}88%{transform:rotateY(194deg)}100%{transform:rotateY(346deg)}}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+.credito{position:absolute;right:0;bottom:.2rem;font-size:.75rem;color:var(--gris);pointer-events:auto;text-decoration:none}
+
+/* Venezuela con los colores de la bandera (amarillo, azul, rojo) */
+.vzla{font-weight:700;background:linear-gradient(90deg,#ffcc00 0 33.3%,#3d7bff 33.3% 66.6%,#ff3048 66.6% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.chip-vzla .icono{color:#ffcc00;opacity:1}
+
+/* ===== Modo día ===== */
+html[data-modo="dia"]{
+  color-scheme:light;
+  --bg:#f4f3ef;--surface:rgba(255,255,255,.82);--surface-2:rgba(255,255,255,.96);
+  --text:#141414;--muted:#575757;--blanco:#141414;--claro:#2c2c2c;--gris:#8a8a8a;
+  --line:#ddd9d0;--line-2:#c2bdb2;
+  --inv:#fff;--solido:#fff;--base:255 255 255;--sobre-acento:#fff;
+  --acento:#141414;
+}
+html[data-modo="dia"][data-tema="amarillo"]{--acento:#b07d00}
+html[data-modo="dia"][data-tema="morado"]{--acento:#7438e0}
+html[data-modo="dia"] .bg-video{filter:invert(1)}                 /* fondo blanco con líneas oscuras */
+html[data-modo="dia"] .tinte{mix-blend-mode:screen}               /* las líneas toman el color de la sección */
+html[data-modo="dia"] .giro img{filter:drop-shadow(0 0 14px rgba(0,140,255,.3)) drop-shadow(0 16px 18px rgba(0,0,0,.22))}
+html[data-modo="dia"] .vzla{background-image:linear-gradient(90deg,#d29b00 0 33.3%,#1f4fd1 33.3% 66.6%,#e0102b 66.6% 100%)}
+html[data-modo="dia"] .chip-vzla .icono{color:#d29b00}
+html[data-modo="dia"] .wordmark,html[data-modo="dia"] img.logo-blanco{filter:invert(1)}  /* logos blancos -> negros */
+html[data-modo="dia"] .foto{background:radial-gradient(circle at 50% 35%,#fff,#e9e6df 70%)}
+
+/* Botón día / noche */
+.modo{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;overflow:hidden;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
+.modo:active{transform:scale(.97)}
+.modo svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 400ms var(--ease-out),opacity 250ms ease}
+.modo .luna{opacity:0;transform:rotate(-90deg) scale(.6)}
+html[data-modo="dia"] .modo .sol{opacity:0;transform:rotate(90deg) scale(.6)}
+html[data-modo="dia"] .modo .luna{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:450ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+
+/* ===== Mira (cursor) ===== */
+.mira{position:fixed;left:0;top:0;z-index:200;width:0;height:0;pointer-events:none;opacity:0;transition:opacity 200ms ease;--abre:5px;--largo:7px;--color:var(--acento)}
+.mira.activa{opacity:1}
+.mira i{position:absolute;background:var(--color);box-shadow:0 0 0 1px rgb(var(--base) / .85);border-radius:1px;transition:transform 180ms var(--ease-out),background-color 300ms ease}
+.mira .punto{width:2px;height:2px;left:-1px;top:-1px}
+.mira .l{width:var(--largo);height:2px;top:-1px}
+.mira .v{width:2px;height:var(--largo);left:-1px}
+.mira .izq{right:var(--abre)}.mira .der{left:var(--abre)}
+.mira .arr{bottom:var(--abre)}.mira .aba{top:var(--abre)}
+.mira.encima .izq{transform:translateX(-5px)}.mira.encima .der{transform:translateX(5px)}
+.mira.encima .arr{transform:translateY(-5px)}.mira.encima .aba{transform:translateY(5px)}
+.mira.encima{--color:#2fd4ff}
+.mira.disparo .izq{transform:translateX(-9px)}.mira.disparo .der{transform:translateX(9px)}
+.mira.disparo .arr{transform:translateY(-9px)}.mira.disparo .aba{transform:translateY(9px)}
+.mira.disparo i{transition-duration:60ms}
+.mira .onda{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--color);opacity:0;transform:scale(.4)}
+.mira.disparo .onda{animation:onda 380ms var(--ease-out)}
+@keyframes onda{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+html[data-modo="dia"] .mira i{box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+html[data-modo="dia"] .mira.encima{--color:#0077cc}
+html.con-mira,html.con-mira *{cursor:none!important}
+html.con-mira input,html.con-mira textarea{cursor:text!important}
+
+/* ===== Pulido ===== */
+::selection{background:var(--acento);color:var(--sobre-acento);text-shadow:none}
+html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
+/* barra de progreso de lectura, del color de la sección */
+.progreso{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:var(--acento);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;box-shadow:0 0 12px var(--acento)}
+/* foco de luz que sigue al ratón en tarjetas */
+.spot{background-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--acento) 13%,transparent),transparent 65%)}
+/* próximo directo en el horario */
+.dia.siguiente{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento),0 12px 34px color-mix(in srgb,var(--acento) 18%,transparent)}
+.badge-prox{align-self:flex-start;font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;background:var(--acento);color:var(--sobre-acento);text-shadow:none}
+/* títulos de sección con un subrayado del color de la sección */
+.reveal h2{position:relative;padding-bottom:.6rem}
+.reveal h2::after{content:"";position:absolute;left:0;bottom:0;width:3rem;height:3px;border-radius:3px;background:var(--acento);transform-origin:left;transform:scaleX(0);transition:transform 800ms var(--ease-out) 250ms}
+.reveal.visible h2::after{transform:scaleX(1)}
+/* redes dentro del menú móvil */
+.menu-redes{display:none}
+/* pie de página completo */
+.pie{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.pie p{max-width:36ch;margin-top:.6rem;color:var(--muted)}
+.pie h3{font:600 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento);margin-bottom:.4rem}
+.pie ul{list-style:none;padding:0;display:grid}
+.pie-redes{display:flex;flex-wrap:wrap;gap:.5rem}
+.pie-redes a{width:44px;height:44px;justify-content:center;border-radius:12px;border:1px solid var(--line-2);background:var(--solido);transition:background-color var(--medio) ease,color var(--medio) ease,border-color var(--medio) ease,transform var(--rapido) var(--ease-out)}
+.pie-redes a:active{transform:scale(.95)}
+.legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+
+
+/* ===== Hover solo con ratón (en táctil se queda "pegado") ===== */
+@media (hover:hover) and (pointer:fine){
+  .logo:hover::before{transform:rotate(225deg)}
+  .enlaces a:not(.activo):hover{color:var(--text)}
+  .nav-cta:hover{box-shadow:0 6px 24px rgba(255,255,255,.18)}
+  .hamburguesa:hover{border-color:var(--line-2)}
+  .btn:hover{border-color:var(--blanco);background-color:rgb(var(--base) / .65)}
+  .btn.principal:hover{box-shadow:0 10px 30px rgba(255,255,255,.22);background-color:var(--blanco)}
+  .perfil:hover .foto img{transform:scale(1.24)}
+  .tarjeta:hover{border-color:var(--acento);background-color:var(--surface-2)}
+  .tarjeta:hover .marca{transform:scale(1.06)}
+  .tarjeta:hover .flecha,.red:hover .flecha{color:var(--blanco);transform:translate(3px,-3px)}
+  .red:hover{border-color:var(--line-2)}
+  .red:hover .marca{background:var(--acento);color:var(--sobre-acento);border-color:var(--acento)}
+  .red:hover{border-color:var(--acento)}
+  footer a:hover{color:var(--text)}
+  .modo:hover{border-color:var(--line-2)}
+  .pie-redes a:hover{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+}
+
+/* ===== Tablet ===== */
+@media (max-width:960px){
+  .semana{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grupos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grupos .grupo:last-child{grid-column:1/-1}
+}
+/* ===== Móvil: menú desplegable ===== */
+@media (max-width:820px){
+  .hamburguesa{display:grid}
+  .nav-cta .texto-largo{display:none}
+  .indicador{display:none}
+  .menu{position:fixed;left:0;right:0;top:var(--nav-h);bottom:0;overflow-y:auto;overscroll-behavior:contain;background:rgb(var(--base) / .96);padding:1.5rem clamp(1rem,4vw,1.5rem);opacity:0;visibility:hidden;transition:opacity 150ms ease,visibility 0s 150ms}
+  .menu.abierto{opacity:1;visibility:visible;transition:opacity 200ms ease}
+  .enlaces{flex-direction:column;align-items:stretch;gap:.5rem}
+  .enlaces li{opacity:0;transform:translateY(-10px);transition:opacity 120ms ease,transform 120ms ease}
+  .menu.abierto .enlaces li{opacity:1;transform:none;transition:opacity 300ms var(--ease-out),transform 400ms var(--ease-drawer);transition-delay:calc(var(--i,0) * 45ms + 40ms)}
+  .enlaces a{font:700 1.6rem var(--display);color:var(--text);padding:.85rem 1.1rem;border-radius:14px;border:1px solid var(--line)}
+  .enlaces a.activo{background:var(--acento)}
+  .menu-redes{display:flex;gap:.6rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line);opacity:0;transition:opacity 150ms ease}
+  .menu.abierto .menu-redes{opacity:1;transition:opacity 300ms ease 260ms}
+  .menu-redes a{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--solido)}
+  .menu-redes .icono{width:22px;height:22px}
+  .pie{grid-template-columns:1fr 1fr}
+  .pie>div:first-child{grid-column:1/-1}
+  .hero{grid-template-columns:1fr}
+  .perfil{order:-1;justify-self:start;width:240px}
+  .arma{margin-top:0}
+}
+@media (max-width:600px){
+  .semana{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dia{min-height:0}
+  .grupos{grid-template-columns:1fr}
+  .botones .btn{flex:1 1 auto}
+  .perfil{width:200px}
+  .etiqueta-foto{font-size:.78rem;padding:.3rem .75rem}
+}
+/* Movimiento reducido: solo fundidos, sin desplazamientos; el fondo queda quieto */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;transition-duration:400ms}
+  .hero-texto>*,.perfil{animation:aparecer-suave 300ms ease both}
+  .anillo,.flota,.giro{animation:none}
+  @keyframes aparecer-suave{from{opacity:0}}
+  .hero h1 .brillo,.estado.vivo .punto,.nav-cta.vivo .vivo-punto{animation:none}
+  .reveal>*{transform:none;transition:opacity 300ms ease}
+  .progreso{display:none}
+  .reveal h2::after{transition:none}
+  .reveal.visible .escalonar>*{animation:aparecer-suave 300ms ease backwards}
+  .indicador,.enlaces li{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+<symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+<symbol id="i-valorant" viewBox="0 0 24 24"><path fill="currentColor" d="M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z"/></symbol>
+<symbol id="i-obsstudio" viewBox="0 0 24 24"><path fill="currentColor" d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"/></symbol>
+<symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-arriba" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+</svg>
+
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+<div class="mira" id="mira" aria-hidden="true"><i class="punto"></i><i class="l izq"></i><i class="l der"></i><i class="v arr"></i><i class="v aba"></i><span class="onda"></span></div>
+<a class="saltar" href="#contenido-principal">Saltar al contenido</a>
+
+<canvas class="bg-video" id="fondo" aria-hidden="true"></canvas>
+<div class="tinte" aria-hidden="true"></div>
+<div class="velo" aria-hidden="true"></div>
+
+<header class="barra" id="barra">
+  <div class="wrap">
+    <a class="logo" href="#sobre-mi" translate="no">Naxa</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul class="enlaces">
+        <li style="--i:0"><a href="#sobre-mi">Sobre mí</a></li>
+        <li style="--i:1"><a href="#horario">Horario</a></li>
+        <li style="--i:2"><a href="#contenido">Contenido</a></li>
+        <li style="--i:3"><a href="#setup">Setup</a></li>
+        <li style="--i:4"><a href="#redes">Redes</a></li>
+        <li class="indicador" id="indicador" aria-hidden="true"></li>
+      </ul>
+      <div class="menu-redes">
+        <a href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener" aria-label="Twitch"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></a>
+        <a href="https://x.com/NaxaYeray" target="_blank" rel="noopener" aria-label="X"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+        <a href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener" aria-label="Discord"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></a>
+        <a href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+      </div>
+    </nav>
+    <div class="der">
+      <a class="nav-cta" id="nav-cta" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="vivo-punto" aria-hidden="true"></span><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg><span><span class="texto-largo">Ver en </span>Twitch</span></a>
+      <button class="modo" id="modo" aria-label="Cambiar a modo día" aria-pressed="false">
+        <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido-principal">
+  <!-- ===== Sobre mí (portada) ===== -->
+  <section class="wrap hero" id="sobre-mi" data-tema="blanco">
+    <div class="hero-texto">
+      <div class="estado" id="estado" style="--i:0" aria-live="polite"><span class="punto"></span><span id="estado-texto">Sin directo ahora</span></div>
+      <h1 style="--i:1">Hola, soy <span class="brillo" translate="no">Naxa</span></h1>
+      <p class="bio" style="--i:2">Me llamo <strong>Alejandro</strong>, pero todos me conocen por Naxa. Soy un pequeño streamer venezolano de Valorant y The Finals.</p>
+      <p class="bio" style="--i:3">Tengo dos sueños: crecer en Twitch con una linda comunidad donde todos disfrutemos el tiempo hablando y jugando juntos, y ser el mejor jugador de Valorant de Venezuela.</p>
+      <ul class="datos" style="--i:4">
+        <li class="chip-vzla"><svg class="icono" aria-hidden="true"><use href="#i-pin"/></svg><span class="vzla">Venezuela</span></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-valorant"/></svg>Valorant y The Finals</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Lun · Mié · Vie, 7:00&nbsp;PM</li>
+        <li>Español e Inglés</li>
+      </ul>
+      <div class="botones" style="--i:5">
+        <a class="btn principal" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg>Ver el canal</a>
+        <a class="btn" href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg>Unirme al Discord</a>
+      </div>
+    </div>
+    <div class="perfil" id="perfil">
+      <svg class="anillo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="45.5"/></svg>
+      <div class="foto" id="foto">
+        <span class="inicial" aria-hidden="true">N</span>
+        <span class="aviso">Tu foto o avatar aquí</span>
+      </div>
+      <a class="etiqueta-foto" id="etiqueta-foto" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="vivo-punto" aria-hidden="true"></span><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg><span id="etiqueta-texto" translate="no">naxafps</span></a>
+    </div>
+    <div class="arma" id="arma">
+      <div class="flota"><div class="giro">
+        <img src="imagenes/imagen1.webp" width="1400" height="398" alt="Vandal de Valorant con enredaderas y luces azules" decoding="async">
+        <img class="atras" width="1400" height="398" alt="" decoding="async">
+      </div></div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="horario" data-tema="amarillo">
+    <span class="kicker">Transmisiones</span>
+    <h2>Horario de directos</h2>
+    <div class="semana escalonar" id="semana"></div>
+    <p class="proximo" id="proximo" aria-live="polite"></p>
+    <p class="nota" id="zona"></p>
+  </section>
+
+  <section class="wrap reveal" id="contenido" data-tema="morado">
+    <span class="kicker">Qué verás</span>
+    <h2>Contenido</h2>
+    <div class="grupos escalonar">
+      <div class="grupo spot" style="--i:0">
+        <h3>Juegos</h3>
+        <div class="items">
+          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-valorant"/></svg></span><span translate="no">Valorant<small>Riot Games</small></span></div>
+          <div class="item"><img class="wordmark" src="imagenes/imagen2.webp" width="131" height="22" alt="The Finals" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="grupo spot" style="--i:1">
+        <h3>Entrenamiento de aim</h3>
+        <div class="items">
+          <div class="item"><span class="marca"><img src="imagenes/imagen3.svg" width="20" height="20" alt="" loading="lazy"></span><span translate="no">KovaaK's<small>Aim trainer</small></span></div>
+          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><span translate="no">Aimflare<small>Aim trainer</small></span></div>
+        </div>
+      </div>
+      <div class="grupo spot" style="--i:2">
+        <h3>Idiomas del stream</h3>
+        <div class="items">
+          <div class="item"><span class="marca idioma">ES</span>Español</div>
+          <div class="item"><span class="marca idioma">EN</span>Inglés</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="setup" data-tema="amarillo">
+    <span class="kicker">Setup</span>
+    <h2>Herramientas que uso</h2>
+    <h3 class="sub">Para mis streams</h3>
+    <div class="tarjetas escalonar">
+      <article class="tarjeta spot" style="--i:0">
+        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-obsstudio"/></svg></span><h3><a href="https://obsproject.com" target="_blank" rel="noopener" translate="no">OBS Studio</a></h3></div>
+        <p>El programa con el que transmito y armo mis escenas.</p>
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </article>
+      <article class="tarjeta spot" style="--i:1">
+        <div class="cabeza"><span class="marca"><img class="logo-blanco" src="imagenes/imagen4.svg" width="24" height="24" alt="" loading="lazy"></span><h3><a href="https://streamelements.com" target="_blank" rel="noopener" translate="no">StreamElements</a></h3></div>
+        <p>Alertas, overlays y comandos del chat.</p>
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </article>
+    </div>
+    <h3 class="sub">Para mejorar mi aim</h3>
+    <div class="tarjetas escalonar">
+      <article class="tarjeta spot" style="--i:0">
+        <div class="cabeza"><span class="marca"><img src="imagenes/imagen5.svg" width="24" height="24" alt="" loading="lazy"></span><h3><a href="https://www.kovaaks.com" target="_blank" rel="noopener" translate="no">KovaaK's</a></h3></div>
+        <p>Entrenamiento de puntería con escenarios y rutinas.</p>
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </article>
+      <article class="tarjeta spot" style="--i:1">
+        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3 translate="no">Aimflare</h3></div>
+        <p>Otra herramienta que uso para practicar el aim.</p>
+      </article>
+      <article class="tarjeta spot" style="--i:2">
+        <div class="cabeza"><span class="marca"><img src="imagenes/imagen6.png" width="24" height="24" alt="" loading="lazy" style="border-radius:5px"></span><h3><a href="https://humanbenchmark.com" target="_blank" rel="noopener" translate="no">Human Benchmark</a></h3></div>
+        <p>Pruebas de reflejos, memoria y otras habilidades básicas para ir mejorando.</p>
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="redes" data-tema="morado">
+    <span class="kicker">Comunidad</span>
+    <h2>Dónde encontrarme</h2>
+    <div class="redes escalonar">
+      <a class="red spot" style="--i:0" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></span><span><span class="nombre">Twitch</span><span class="usuario">naxafps</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="red spot" style="--i:1" href="https://x.com/NaxaYeray" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></span><span><span class="nombre">X</span><span class="usuario">@NaxaYeray</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="red spot" style="--i:2" href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></span><span><span class="nombre">Discord</span><span class="usuario">Únete a la comunidad</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      <a class="red spot" style="--i:3" href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></span><span><span class="nombre">TikTok</span><span class="usuario">@naxafps</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap pie">
+    <div>
+      <a class="logo" href="#sobre-mi" translate="no">Naxa</a>
+      <p>Streamer venezolano de Valorant y The Finals. Directos lunes, miércoles y viernes a las 7:00&nbsp;PM (hora Venezuela).</p>
+    </div>
+    <div>
+      <h3>Secciones</h3>
+      <ul>
+        <li><a href="#horario">Horario</a></li>
+        <li><a href="#contenido">Contenido</a></li>
+        <li><a href="#setup">Setup</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sígueme</h3>
+      <div class="pie-redes">
+        <a href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener" aria-label="Twitch"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></a>
+        <a href="https://x.com/NaxaYeray" target="_blank" rel="noopener" aria-label="X"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
+        <a href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener" aria-label="Discord"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></a>
+        <a href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© <span id="anio"></span> Naxa. Hecho por un streamer venezolano.</span>
+    <a href="#sobre-mi"><svg class="icono" aria-hidden="true"><use href="#i-arriba"/></svg>Volver arriba</a>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== EDITA SOLO ESTA PARTE ===== */
+const CONFIG = {
+  enVivo: false,          // cambia a true cuando estés en directo
+  duracionHoras: 3,       // cuánto suele durar un directo (para el aviso "en directo" automático)
+  foto: "imagenes/imagen7.jpg",       // nombre del archivo de tu foto, por ejemplo "foto.jpg" (vacío = letra N)
+  // dia: 0 = domingo, 1 = lunes ... 6 = sábado
+  // hora: en formato 24h, HORA DE VENEZUELA (19:00 = 7:00 PM)
+  // tentativo: true = día "por confirmar"
+  horario: [
+    { dia: 1, hora: "19:00", titulo: "Valorant con el chat", plataforma: "Twitch" },
+    { dia: 3, hora: "19:00", titulo: "Valorant con el chat", plataforma: "Twitch" },
+    { dia: 5, hora: "19:00", titulo: "Stream de viernes", plataforma: "Twitch" },
+    { dia: 0, hora: "19:00", titulo: "Stream de domingo", plataforma: "Twitch", tentativo: true }
+  ]
+};
+/* ================================== */
+
+const reducido = matchMedia("(prefers-reduced-motion:reduce)");
+
+// ===== Mira como cursor (solo con ratón) =====
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const mira = document.getElementById("mira");
+  const raiz = document.documentElement;
+  const objetivo = "a, button, [role=button], label, summary, .dia, .tarjeta, .item";
+  let x = -100, y = -100, pendiente = false, tiempoDisparo;
+  const pintar = () => { mira.style.transform = `translate3d(${x}px,${y}px,0)`; pendiente = false; };
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    if (!raiz.classList.contains("con-mira")) raiz.classList.add("con-mira");
+    mira.classList.add("activa");
+    mira.classList.toggle("encima", !!e.target.closest?.(objetivo));
+    if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => mira.classList.remove("activa"));
+  addEventListener("blur", () => mira.classList.remove("activa"));
+  addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || reducido.matches) return;
+    mira.classList.remove("disparo"); void mira.offsetWidth; mira.classList.add("disparo");
+    clearTimeout(tiempoDisparo); tiempoDisparo = setTimeout(() => mira.classList.remove("disparo"), 380);
+  });
+})();
+
+// Foto
+if (CONFIG.foto) {
+  const img = new Image();
+  img.alt = "Foto de Naxa"; img.width = 720; img.height = 897; img.fetchPriority = "high";
+  img.onload = () => { document.querySelector("#foto .inicial").remove(); document.querySelector("#foto .aviso").remove(); };
+  img.src = CONFIG.foto;
+  document.getElementById("foto").prepend(img);
+}
+
+// La cara trasera de la Vandal reutiliza la misma imagen (no se guarda dos veces)
+document.querySelector(".giro .atras").src = document.querySelector(".giro img").src;
+
+// ===== Fondo topográfico: líneas de nivel animadas, dibujadas con código (sin video) =====
+(() => {
+  const lienzo = document.getElementById("fondo");
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  // Ruido de Perlin 3D (x, y, tiempo)
+  const P = new Uint8Array(512);
+  { const p = [...Array(256).keys()]; let semilla = 20251;
+    for (let i = 255; i > 0; i--) { semilla = (semilla * 16807) % 2147483647; const k = semilla % (i + 1); [p[i], p[k]] = [p[k], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const lerp = (t, a, b) => a + t * (b - a);
+  const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  function ruido(x, y, z) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+    const u = fade(x), v = fade(y), w = fade(z);
+    const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+    return lerp(w,
+      lerp(v, lerp(u, grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z)), lerp(u, grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z))),
+      lerp(v, lerp(u, grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1)), lerp(u, grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1))));
+  }
+  const CELDA = 10, ESCALA = 1 / 560, PASO = 0.13;
+  let ancho = 0, alto = 0, columnas = 0, filas = 0, campo = new Float32Array(0);
+  function medir() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = lienzo.clientWidth, h = lienzo.clientHeight;
+    if (w === ancho && Math.abs(h - alto) < 80 && campo.length) return false;
+    ancho = w; alto = h;
+    lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    columnas = Math.ceil(w / CELDA) + 1; filas = Math.ceil(h / CELDA) + 1;
+    campo = new Float32Array(columnas * filas);
+    return true;
+  }
+  function dibujar(t) {
+    const z = t * 0.045;
+    for (let j = 0; j < filas; j++) for (let i = 0; i < columnas; i++) {
+      const x = i * CELDA * ESCALA, y = j * CELDA * ESCALA;
+      campo[j * columnas + i] = ruido(x, y, z) + 0.28 * ruido(x * 2.1 + 7, y * 2.1 + 3, z * 1.3);
+    }
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, ancho, alto);
+    ctx.beginPath();
+    for (let j = 0; j < filas - 1; j++) for (let i = 0; i < columnas - 1; i++) {
+      const a = campo[j * columnas + i], b = campo[j * columnas + i + 1], c = campo[(j + 1) * columnas + i + 1], d = campo[(j + 1) * columnas + i];
+      const min = Math.min(a, b, c, d), max = Math.max(a, b, c, d);
+      const x0 = i * CELDA, y0 = j * CELDA;
+      for (let n = Math.ceil(min / PASO); n * PASO <= max; n++) {
+        const L = n * PASO;
+        const caso = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
+        if (caso === 0 || caso === 15) continue;
+        const arriba = [x0 + CELDA * (L - a) / (b - a), y0], derecha = [x0 + CELDA, y0 + CELDA * (L - b) / (c - b)];
+        const abajo = [x0 + CELDA * (L - d) / (c - d), y0 + CELDA], izquierda = [x0, y0 + CELDA * (L - a) / (d - a)];
+        const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+        switch (caso) {
+          case 1: case 14: seg(izquierda, abajo); break;
+          case 2: case 13: seg(abajo, derecha); break;
+          case 3: case 12: seg(izquierda, derecha); break;
+          case 4: case 11: seg(arriba, derecha); break;
+          case 6: case 9: seg(arriba, abajo); break;
+          case 7: case 8: seg(izquierda, arriba); break;
+          case 5: seg(izquierda, arriba); seg(abajo, derecha); break;
+          case 10: seg(arriba, derecha); seg(izquierda, abajo); break;
+        }
+      }
+    }
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.lineJoin = ctx.lineCap = "round";
+    ctx.stroke();
+  }
+  let ultimo = 0;
+  const inicio = performance.now() - 40000;
+  function bucle(ahora) {
+    if (ahora - ultimo >= 33) { ultimo = ahora; medir(); dibujar((ahora - inicio) / 1000); }
+    if (!reducido.matches) requestAnimationFrame(bucle);
+  }
+  medir(); dibujar(40);
+  if (!reducido.matches) requestAnimationFrame(bucle);
+  addEventListener("resize", () => { if (medir() && reducido.matches) dibujar(40); });
+  reducido.addEventListener?.("change", () => { if (!reducido.matches) requestAnimationFrame(bucle); });
+})();
+
+const OFFSET_VE = -4; // Venezuela: UTC-4 todo el año
+const nombres = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const orden = [1,2,3,4,5,6,0];
+const ahora = new Date();
+const hoyVE = new Date(ahora.getTime() + OFFSET_VE * 3600e3).getUTCDay();
+
+const fmt12 = (h, m) => `${(h % 12) || 12}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`;
+const fmtLocal = d => d.toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" });
+const mismaZona = ahora.getTimezoneOffset() === -OFFSET_VE * 60;
+const iconoPlat = p => p.toLowerCase() === "twitch" ? '<svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg>' : "";
+
+function proximaFecha(e, desdeMs) {
+  const [hh, mm] = e.hora.split(":").map(Number);
+  const base = new Date(desdeMs + OFFSET_VE * 3600e3);
+  const dias = (e.dia - base.getUTCDay() + 7) % 7;
+  let t = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + dias, hh - OFFSET_VE, mm);
+  if (t < desdeMs) t += 7 * 864e5;
+  return new Date(t);
+}
+
+// Semana
+const diaSiguiente = (() => {
+  let mejor = null;
+  CONFIG.horario.filter(e => !e.tentativo).forEach(e => { const f = proximaFecha(e, ahora.getTime()); if (!mejor || f < mejor.f) mejor = { e, f }; });
+  return mejor ? mejor.e.dia : -1;
+})();
+document.getElementById("semana").innerHTML = orden.map((d, i) => {
+  const e = CONFIG.horario.find(h => h.dia === d);
+  const clases = "dia spot" + (e ? (e.tentativo ? " quizas" : "") : " libre") + (d === hoyVE ? " hoy" : "") + (e && d === diaSiguiente ? " siguiente" : "");
+  if (!e) return `<div class="${clases}" style="--i:${i}"><h3>${nombres[d]}</h3><div class="titulo">Sin directo</div></div>`;
+  const [hh, mm] = e.hora.split(":").map(Number);
+  const fl = proximaFecha(e, ahora.getTime() - 864e5);
+  const otroDia = fl.getDay() !== d ? nombres[fl.getDay()].slice(0,3).toLowerCase() + " " : "";
+  const local = mismaZona ? "" : `<div class="local">Tu hora: ${otroDia}${fmtLocal(fl)}</div>`;
+  return `<div class="${clases}" style="--i:${i}">
+    <h3>${nombres[d]}</h3>
+    ${e.tentativo ? '<span class="etiqueta">Por confirmar</span>' : ""}${d === diaSiguiente ? '<span class="badge-prox">Próximo</span>' : ""}
+    <div class="hora">${fmt12(hh, mm)}</div>${local}
+    <div class="titulo">${e.titulo}</div>
+    <div class="plat">${iconoPlat(e.plataforma)}${e.plataforma}</div>
+  </div>`;
+}).join("");
+
+// ¿En directo?
+const duracion = CONFIG.duracionHoras * 3600e3;
+const enFranja = CONFIG.horario.some(e => {
+  if (e.tentativo) return false;
+  const inicio = proximaFecha(e, ahora.getTime() - duracion);
+  return inicio <= ahora && ahora - inicio < duracion;
+});
+if (CONFIG.enVivo || enFranja) {
+  document.getElementById("estado").classList.add("vivo");
+  document.getElementById("nav-cta").classList.add("vivo");
+  document.getElementById("perfil").classList.add("vivo");
+  document.getElementById("etiqueta-texto").textContent = "EN DIRECTO";
+  document.getElementById("estado-texto").textContent = CONFIG.enVivo ? "En directo ahora" : "Debería estar en directo ahora";
+}
+
+// Próximo directo
+const confirmados = CONFIG.horario.filter(e => !e.tentativo);
+const prox = document.getElementById("proximo");
+function pintarProximo() {
+  const n = Date.now();
+  let sig = null;
+  confirmados.forEach(e => {
+    const f = proximaFecha(e, n);
+    if (!sig || f < sig.f) sig = { e, f };
+  });
+  if (!sig) { prox.textContent = ""; return; }
+  const diaVE = new Date(sig.f.getTime() + OFFSET_VE * 3600e3).getUTCDay();
+  const nVE = new Date(n + OFFSET_VE * 3600e3).getUTCDay();
+  const cuando = diaVE === nVE ? "hoy" : (diaVE === (nVE + 1) % 7 ? "mañana" : "el " + nombres[diaVE].toLowerCase());
+  const [hh, mm] = sig.e.hora.split(":").map(Number);
+  const falta = sig.f - n;
+  const d = Math.floor(falta / 864e5), h = Math.floor(falta % 864e5 / 3600e3), m = Math.floor(falta % 3600e3 / 60e3);
+  const resto = d ? `${d} d ${h} h` : (h ? `${h} h ${m} min` : `${m} min`);
+  prox.innerHTML = `Próximo directo: <strong>${cuando} a las ${fmt12(hh, mm)}</strong> (hora Venezuela) en ${sig.e.plataforma}.<span class="cuenta">Faltan ${resto}</span>`;
+}
+pintarProximo();
+setInterval(pintarProximo, 30e3);
+
+const zonaVisitante = Intl.DateTimeFormat().resolvedOptions().timeZone || "tu zona";
+document.getElementById("zona").textContent = mismaZona
+  ? "Horarios en hora de Venezuela (UTC-4)."
+  : `Horarios en hora de Venezuela (UTC-4). Debajo de cada hora, la hora para ti (${zonaVisitante}).`;
+document.getElementById("anio").textContent = ahora.getFullYear();
+
+// ===== Modo día / noche =====
+const botonModo = document.getElementById("modo");
+function pintarBotonModo() {
+  const dia = document.documentElement.dataset.modo === "dia";
+  botonModo.setAttribute("aria-pressed", String(dia));
+  botonModo.setAttribute("aria-label", dia ? "Cambiar a modo noche" : "Cambiar a modo día");
+  document.getElementById("color-tema").content = dia ? "#f4f3ef" : "#000000";
+}
+function cambiarModo() {
+  const raiz = document.documentElement;
+  if (raiz.dataset.modo === "dia") delete raiz.dataset.modo; else raiz.dataset.modo = "dia";
+  try { localStorage.setItem("naxa-modo", raiz.dataset.modo === "dia" ? "dia" : "noche"); } catch (e) {}
+  pintarBotonModo();
+}
+botonModo.addEventListener("click", () => {
+  if (document.startViewTransition && !reducido.matches) document.startViewTransition(cambiarModo);
+  else cambiarModo();
+});
+pintarBotonModo();
+
+// ===== Barra de navegación =====
+const barra = document.getElementById("barra");
+const menu = document.getElementById("menu");
+const boton = document.getElementById("hamburguesa");
+const indicador = document.getElementById("indicador");
+const movil = matchMedia("(max-width:820px)");
+
+function cerrarMenu() {
+  menu.classList.remove("abierto");
+  boton.setAttribute("aria-expanded", "false");
+  boton.setAttribute("aria-label", "Abrir menú");
+  document.body.classList.remove("menu-abierto");
+}
+boton.addEventListener("click", () => {
+  const abrir = !menu.classList.contains("abierto");
+  menu.classList.toggle("abierto", abrir);
+  boton.setAttribute("aria-expanded", String(abrir));
+  boton.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+  document.body.classList.toggle("menu-abierto", abrir);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", ev => {
+  const abierto = menu.classList.contains("abierto");
+  cerrarMenu();
+  if (!abierto) return;
+  ev.preventDefault();
+  const destino = document.querySelector(a.getAttribute("href"));
+  setTimeout(() => destino.scrollIntoView({ behavior: reducido.matches ? "auto" : "smooth" }), 0);
+}));
+addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); boton.focus(); } });
+movil.addEventListener("change", e => { if (!e.matches) cerrarMenu(); moverIndicador(); });
+
+addEventListener("scroll", () => barra.classList.toggle("pegado", scrollY > 10), { passive: true });
+
+// Píldora blanca que se desliza hasta la sección activa
+const links = [...menu.querySelectorAll("a")];
+let activo = null;
+function moverIndicador() {
+  if (!activo || movil.matches) { indicador.style.opacity = "0"; return; }
+  indicador.style.width = activo.offsetWidth + "px";
+  indicador.style.transform = `translateX(${activo.offsetLeft}px)`;
+  indicador.style.opacity = "1";
+}
+// Sección actual: la que cruza la línea del 45% de la pantalla (o la última al llegar al final)
+const secciones = [...document.querySelectorAll("main section")];
+let seccionActual = null, pendiente = false;
+function actualizarSeccion() {
+  pendiente = false;
+  const linea = innerHeight * 0.45;
+  let actual = secciones[0];
+  for (const sec of secciones) if (sec.getBoundingClientRect().top <= linea) actual = sec;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) actual = secciones[secciones.length - 1];
+  if (actual === seccionActual) return;
+  seccionActual = actual;
+  document.documentElement.dataset.tema = actual.dataset.tema || "blanco";
+  activo = links.find(a => a.getAttribute("href") === "#" + actual.id) || null;
+  links.forEach(a => a.classList.toggle("activo", a === activo));
+  moverIndicador();
+}
+addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizarSeccion); } }, { passive: true });
+actualizarSeccion();
+
+// Barra de progreso de lectura
+const progreso = document.getElementById("progreso");
+function pintarProgreso() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progreso.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+}
+addEventListener("scroll", pintarProgreso, { passive: true });
+pintarProgreso();
+
+// Foco de luz que sigue al ratón (solo con ratón)
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  addEventListener("pointermove", ev => {
+    const el = ev.target.closest && ev.target.closest(".spot");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+    el.style.setProperty("--my", (ev.clientY - r.top) + "px");
+  }, { passive: true });
+  document.addEventListener("pointerout", ev => {
+    const el = ev.target.closest && ev.target.closest(".spot");
+    if (el && !el.contains(ev.relatedTarget)) { el.style.removeProperty("--mx"); el.style.removeProperty("--my"); }
+  });
+}
+document.fonts && document.fonts.ready.then(moverIndicador);
+addEventListener("resize", () => { seccionActual = null; actualizarSeccion(); });
+
+// Aparición escalonada de secciones
+const io = new IntersectionObserver(entradas => {
+  entradas.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+document.querySelectorAll(".reveal").forEach(el => {
+  [...el.children].forEach((c, i) => { if (!c.style.getPropertyValue("--i")) c.style.setProperty("--i", Math.min(i, 3)); });
+  io.observe(el);
+});
+}
+</script>
+</body>
+</html>
