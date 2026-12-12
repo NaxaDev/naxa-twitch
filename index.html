@@ -280,6 +280,46 @@ html[data-modo="dia"] .mira.encima{--color:#0077cc}
 html.con-mira,html.con-mira *{cursor:none!important}
 html.con-mira input,html.con-mira textarea{cursor:text!important}
 
+/* ===== NAXI BOT ===== */
+.naxi{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.naxi-intro p{color:var(--claro);font-size:1.05rem;max-width:44ch;text-wrap:pretty}
+.naxi-intro .naxi-nota{margin-top:.8rem;color:var(--muted);font-size:.95rem}
+.naxi-chat{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:none}
+.naxi-cabecera{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.naxi-cabecera strong{display:block;font-family:var(--display);letter-spacing:.03em;color:var(--blanco)}
+.naxi-avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--acento);color:var(--sobre-acento);flex:none;transition:background-color 600ms ease}
+.naxi-avatar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.naxi-estado{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted)}
+.naxi-estado::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#2fd47a}
+.naxi-log{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem;height:clamp(280px,48vh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.msg{max-width:85%;padding:.65rem .9rem;border-radius:16px;line-height:1.5;font-size:.97rem;overflow-wrap:anywhere;animation:msg-entra 260ms var(--ease-out) backwards}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--text)}
+.msg.yo{align-self:flex-end;background:var(--acento);color:var(--sobre-acento);border-bottom-right-radius:6px}
+.msg a{color:inherit;font-weight:600;text-decoration-color:var(--acento);text-underline-offset:3px}
+.msg ul{margin:.35rem 0 .15rem;padding-left:1.1rem}
+.msg li+li{margin-top:.15rem}
+@keyframes msg-entra{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.msg.escribiendo{display:inline-flex;gap:4px;padding:.85rem .95rem}
+.msg.escribiendo i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:rebote 1s ease-in-out infinite}
+.msg.escribiendo i:nth-child(2){animation-delay:.15s}.msg.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes rebote{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.naxi-chips{display:flex;gap:.5rem;padding:.2rem 1.1rem .8rem;overflow-x:auto;scrollbar-width:none}
+.naxi-chips::-webkit-scrollbar{display:none}
+.naxi-chips button{flex:none;min-height:36px;padding:.4rem .85rem;border-radius:99px;border:1px solid var(--line-2);background:transparent;font-size:.88rem;white-space:nowrap;cursor:pointer;transition:border-color var(--medio) ease,background-color var(--medio) ease,transform var(--rapido) var(--ease-out)}
+.naxi-chips button:active{transform:scale(.97)}
+.naxi-form{display:flex;gap:.5rem;padding:.8rem 1.1rem 1.1rem;border-top:1px solid var(--line)}
+.naxi-form input{flex:1;min-height:44px;padding:.6rem .95rem;border-radius:12px;border:1px solid var(--line-2);background:var(--solido);color:var(--text);font:inherit;font-size:16px}
+.naxi-form input::placeholder{color:var(--muted)}
+.naxi-form input:focus-visible{outline:none;border-color:var(--acento)}
+.naxi-form button{width:44px;height:44px;flex:none;border-radius:12px;border:0;background:var(--acento);color:var(--sobre-acento);display:grid;place-items:center;cursor:pointer;transition:transform var(--rapido) var(--ease-out),opacity var(--medio) ease}
+.naxi-form button:active{transform:scale(.97)}
+.naxi-form button:disabled{opacity:.45;cursor:default}
+.naxi-form button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.naxi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.naxi-chips button:hover{border-color:var(--acento);background:var(--surface-2)}}
+@media (max-width:820px){.naxi{grid-template-columns:1fr}.naxi-log{height:clamp(300px,55vh,460px)}}
+@media (prefers-reduced-motion:reduce){.msg,.msg.escribiendo i{animation:none}}
+
 /* ===== Pulido ===== */
 ::selection{background:var(--acento);color:var(--sobre-acento);text-shadow:none}
 html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
@@ -411,6 +451,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
         <li style="--i:2"><a href="#contenido">Contenido</a></li>
         <li style="--i:3"><a href="#setup">Setup</a></li>
         <li style="--i:4"><a href="#redes">Redes</a></li>
+        <li style="--i:5"><a href="#naxi-bot">Naxi Bot</a></li>
         <li class="indicador" id="indicador" aria-hidden="true"></li>
       </ul>
       <div class="menu-redes">
@@ -488,6 +529,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
       <div class="grupo spot" style="--i:1">
         <h3>Entrenamiento de aim</h3>
         <div class="items">
+          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><span translate="no">openVaim<small>El que más uso para Valorant</small></span></div>
           <div class="item"><span class="marca"><img src="imagenes/imagen3.svg" width="20" height="20" alt="" loading="lazy"></span><span translate="no">KovaaK's<small>Aim trainer</small></span></div>
           <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><span translate="no">Aimflare<small>Aim trainer</small></span></div>
         </div>
@@ -521,15 +563,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
     <h3 class="sub">Para mejorar mi aim</h3>
     <div class="tarjetas escalonar">
       <article class="tarjeta spot" style="--i:0">
+        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3 translate="no">openVaim</h3></div>
+        <span class="badge-prox">El que más uso</span>
+        <p>Mi trainer principal para practicar el aim de Valorant.</p>
+      </article>
+      <article class="tarjeta spot" style="--i:1">
         <div class="cabeza"><span class="marca"><img src="imagenes/imagen5.svg" width="24" height="24" alt="" loading="lazy"></span><h3><a href="https://www.kovaaks.com" target="_blank" rel="noopener" translate="no">KovaaK's</a></h3></div>
         <p>Entrenamiento de puntería con escenarios y rutinas.</p>
         <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
       </article>
-      <article class="tarjeta spot" style="--i:1">
+      <article class="tarjeta spot" style="--i:2">
         <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3 translate="no">Aimflare</h3></div>
         <p>Otra herramienta que uso para practicar el aim.</p>
       </article>
-      <article class="tarjeta spot" style="--i:2">
+      <article class="tarjeta spot" style="--i:3">
         <div class="cabeza"><span class="marca"><img src="imagenes/imagen6.png" width="24" height="24" alt="" loading="lazy" style="border-radius:5px"></span><h3><a href="https://humanbenchmark.com" target="_blank" rel="noopener" translate="no">Human Benchmark</a></h3></div>
         <p>Pruebas de reflejos, memoria y otras habilidades básicas para ir mejorando.</p>
         <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
@@ -547,6 +594,30 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
       <a class="red spot" style="--i:3" href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></span><span><span class="nombre">TikTok</span><span class="usuario">@naxafps</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
     </div>
   </section>
+
+  <section class="wrap reveal" id="naxi-bot" data-tema="amarillo">
+    <span class="kicker">Asistente</span>
+    <h2>NAXI BOT</h2>
+    <div class="naxi">
+      <div class="naxi-intro">
+        <p>¿Tienes una duda? NAXI BOT responde al instante lo que más me preguntan: horario, próximo directo, rango, agentes, setup y redes.</p>
+        <p class="naxi-nota">Si no sabe algo, te manda al Discord para que te ayude la comunidad.</p>
+      </div>
+      <div class="naxi-chat">
+        <div class="naxi-cabecera">
+          <span class="naxi-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+          <div><strong translate="no">NAXI BOT</strong><span class="naxi-estado">En línea · responde al instante</span></div>
+        </div>
+        <div class="naxi-log" id="naxi-log" role="log" aria-live="polite" aria-label="Conversación con NAXI BOT"></div>
+        <div class="naxi-chips" id="naxi-chips" role="group" aria-label="Preguntas sugeridas"></div>
+        <form class="naxi-form" id="naxi-form" autocomplete="off">
+          <label class="naxi-sr" for="naxi-input">Escribe tu pregunta para NAXI BOT</label>
+          <input id="naxi-input" type="text" maxlength="200" placeholder="Pregúntale algo a NAXI BOT…" enterkeyhint="send">
+          <button type="submit" id="naxi-enviar" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -561,6 +632,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
         <li><a href="#horario">Horario</a></li>
         <li><a href="#contenido">Contenido</a></li>
         <li><a href="#setup">Setup</a></li>
+        <li><a href="#naxi-bot">Naxi Bot</a></li>
       </ul>
     </div>
     <div>
@@ -921,6 +993,150 @@ document.querySelectorAll(".reveal").forEach(el => {
   [...el.children].forEach((c, i) => { if (!c.style.getPropertyValue("--i")) c.style.setProperty("--i", Math.min(i, 3)); });
   io.observe(el);
 });
+
+// ===== NAXI BOT: responde las preguntas frecuentes (todo en la página, sin servidor) =====
+// Para añadir o cambiar respuestas, edita la lista NAXI_FAQ: "claves" son palabras que activan la respuesta.
+{
+  const log = document.getElementById("naxi-log");
+  const form = document.getElementById("naxi-form");
+  const entrada = document.getElementById("naxi-input");
+  const enviar = document.getElementById("naxi-enviar");
+  const cajaChips = document.getElementById("naxi-chips");
+  const LINK = {
+    twitch: "https://www.twitch.tv/naxafps", discord: "https://discord.gg/D4zcZFPrw", x: "https://x.com/NaxaYeray",
+    tiktok: "https://www.tiktok.com/@naxafps", instagram: "https://www.instagram.com/angelfall_eyes",
+    tracker: "https://tracker.gg/valorant/profile/riot/naxafps%23281/overview", konect: "https://konect.gg/naxafps"
+  };
+  const a = (url, texto) => `<a href="${url}" target="_blank" rel="noopener">${texto}</a>`;
+
+  const siguiente = () => {
+    const n = Date.now(); let sig = null;
+    confirmados.forEach(e => { const f = proximaFecha(e, n); if (!sig || f < sig.f) sig = { e, f }; });
+    return sig;
+  };
+  const enDirecto = () => {
+    const n = Date.now();
+    return CONFIG.enVivo || confirmados.some(e => { const i = proximaFecha(e, n - duracion); return i <= n && n - i < duracion; });
+  };
+  function textoProximo() {
+    const sig = siguiente();
+    if (!sig) return `Ahora mismo no hay directos programados. Entra al ${a(LINK.discord, "Discord")} para enterarte.`;
+    const n = Date.now();
+    const diaVE = new Date(sig.f.getTime() + OFFSET_VE * 3600e3).getUTCDay();
+    const nVE = new Date(n + OFFSET_VE * 3600e3).getUTCDay();
+    const cuando = diaVE === nVE ? "hoy" : (diaVE === (nVE + 1) % 7 ? "mañana" : "el " + nombres[diaVE].toLowerCase());
+    const [hh, mm] = sig.e.hora.split(":").map(Number);
+    const falta = sig.f - n;
+    const d = Math.floor(falta / 864e5), h = Math.floor(falta % 864e5 / 3600e3), m = Math.floor(falta % 3600e3 / 60e3);
+    const resto = d ? `${d} d ${h} h` : (h ? `${h} h ${m} min` : `${m} min`);
+    const local = mismaZona ? "" : ` Para ti (${zonaVisitante}) es a las <strong>${fmtLocal(sig.f)}</strong>.`;
+    return `El próximo directo es <strong>${cuando} a las ${fmt12(hh, mm)}</strong> (hora Venezuela) en ${a(LINK.twitch, "Twitch")}: ${sig.e.titulo}. Faltan ${resto}.${local}`;
+  }
+  function textoHorario() {
+    const lista = orden.map(d => CONFIG.horario.find(e => e.dia === d)).filter(Boolean).map(e => {
+      const [hh, mm] = e.hora.split(":").map(Number);
+      return `<li><strong>${nombres[e.dia]}</strong> · ${fmt12(hh, mm)}${e.tentativo ? " (por confirmar)" : ""}</li>`;
+    }).join("");
+    return `Naxa transmite en ${a(LINK.twitch, "Twitch")}, en hora de Venezuela (UTC-4):<ul>${lista}</ul>${mismaZona ? "" : "En la sección Horario ves cada hora convertida a tu zona."}`;
+  }
+
+  const NAXI_FAQ = [
+    { claves: ["hola", "buenas", "hey", "holi", "saludos", "que tal", "epa", "klk", "hello", "hi"],
+      r: () => "¡Hola! Soy NAXI BOT, el asistente de Naxa. Pregúntame por el horario, el próximo directo, su rango, sus agentes o su setup." },
+    { claves: ["en vivo", "en directo", "directo ahora", "esta en directo", "esta en vivo", "live", "transmitiendo", "streameando"],
+      r: () => enDirecto() ? `¡Sí! Naxa debería estar en directo ahora mismo. Entra en ${a(LINK.twitch, "twitch.tv/naxafps")}.` : `Ahora mismo no está en directo. ${textoProximo()}` },
+    { claves: ["proximo", "siguiente", "cuando", "hoy", "manana", "falta", "a que hora"], r: textoProximo },
+    { claves: ["horario", "dias", "hora", "semana", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "stream", "streams", "transmite", "transmites"], r: textoHorario },
+    { claves: ["rango", "rank", "elo", "inmortal", "immortal", "ascendente", "ascendant", "peak", "nivel"],
+      r: () => `Su rango actual en Valorant es <strong>Ascendente 2</strong> y su peak es <strong>Inmortal 1</strong>. Puedes ver sus partidas en ${a(LINK.tracker, "Tracker.gg")}.` },
+    { claves: ["riot id", "riot", "id", "tag", "agregar", "agregame", "add", "nick", "usuario", "cuenta"],
+      r: () => "Su Riot ID es <strong>naxafps#281</strong>." },
+    { claves: ["agente", "agentes", "main", "mains", "personaje", "rol", "roles", "duelista", "controlador", "iniciador", "centinela", "reyna", "clove", "waylay", "chamber", "sova", "cypher", "deadlock", "vyse", "tier list"],
+      r: () => "Naxa juega todos los roles: duelista, controlador, iniciador y centinela. Sus favoritos (tier S) son <strong>Reyna, Clove, Waylay y Chamber</strong>, y en tier A tiene a <strong>Sova, Cypher, Deadlock y Vyse</strong>." },
+    { claves: ["juego", "juegos", "juegas", "juega", "valorant", "the finals", "finals", "fps"],
+      r: () => "Naxa juega sobre todo <strong>Valorant</strong>, enfocado en el grind de rankeds, y también <strong>The Finals</strong>." },
+    { claves: ["mouse", "raton", "teclado", "monitor", "perifericos", "periferico", "gear", "pc", "specs", "equipo"],
+      r: () => `Su gear: mouse <strong>Razer Viper V3 Pro</strong>, teclado <strong>Redragon Kumara K552</strong> y monitor <strong>Xiaomi Redmi Display 1A de 23,8"</strong>. Lo tienes todo en su ${a(LINK.konect, "Konect")}.` },
+    { claves: ["sensibilidad", "sens", "dpi", "edpi", "cm 360", "cm360"],
+      r: () => "Naxa juega con sensibilidad <strong>0.425 a 400 DPI</strong> (eDPI 170), la misma en todos sus juegos y aim trainers." },
+    { claves: ["mira", "crosshair", "config", "configuracion", "resolucion", "audifonos", "cascos", "headset"],
+      r: () => `Ese dato todavía no lo tengo. Pregúntaselo a Naxa en el directo o en el ${a(LINK.discord, "Discord")} y seguro te lo cuenta.` },
+    { claves: ["aim", "punteria", "entren", "trainer", "openvaim", "open vaim", "vaim", "kovaak", "kovaaks", "aimflare", "human benchmark", "reflejos", "mejorar", "practica"],
+      r: () => "El que más usa para practicar Valorant es <strong>openVaim</strong>. También entrena en <strong>KovaaK's</strong> y <strong>Aimflare</strong>, y usa <strong>Human Benchmark</strong> para los reflejos." },
+    { claves: ["setup", "obs", "programa", "programas", "streamelements", "overlay", "alertas", "herramientas", "software"],
+      r: () => "Para sus directos usa <strong>OBS Studio</strong> para transmitir y armar escenas, y <strong>StreamElements</strong> para alertas, overlays y comandos del chat." },
+    { claves: ["redes", "red social", "seguir", "sigo", "twitch", "tiktok", "twitter", "x", "instagram", "insta", "ig", "link", "links", "enlace", "tracker"],
+      r: () => `Aquí lo encuentras:<ul><li>${a(LINK.twitch, "Twitch")}: naxafps</li><li>${a(LINK.tiktok, "TikTok")}: @naxafps</li><li>${a(LINK.x, "X")}: @NaxaYeray</li><li>${a(LINK.instagram, "Instagram")}: @angelfall_eyes</li><li>${a(LINK.discord, "Discord")}: la comunidad</li></ul>` },
+    { claves: ["youtube", "kick", "facebook"],
+      r: () => `Por ahora Naxa no está en esa plataforma. Transmite en ${a(LINK.twitch, "Twitch")} y sube clips a ${a(LINK.tiktok, "TikTok")}.` },
+    { claves: ["discord", "comunidad", "servidor", "server", "unirme", "unirse"],
+      r: () => `¡Únete a la comunidad en ${a(LINK.discord, "Discord")}! Ahí se avisan los directos y se arman partidas.` },
+    { claves: ["quien", "quien es", "sobre el", "sobre ti", "biografia", "presentate", "de donde", "pais", "venezuela", "venezolano", "edad", "anos", "cuantos anos", "nombre", "alejandro"],
+      r: () => "Naxa es Alejandro, un streamer venezolano de 24 años. Juega Valorant de forma competitiva y también The Finals. Tiene dos sueños: crecer en Twitch con una linda comunidad y ser el mejor jugador de Valorant de Venezuela." },
+    { claves: ["busc", "equipo", "team", "busca equipo", "looking for team", "lft", "duo", "partner", "frelaay", "jugar con", "jugar contigo", "partida", "party"],
+      r: () => `Naxa está <strong>buscando equipo</strong> (looking for team) y su duo es <strong>Frelaay</strong>. Si quieres jugar con él, entra al ${a(LINK.discord, "Discord")} y pásate por los directos.` },
+    { claves: ["colab", "colaboracion", "colaborar", "contacto", "contactar", "negocio", "sponsor", "patrocinio", "marca", "email", "correo", "trabajo"],
+      r: () => `Para colaboraciones o contacto, escríbele por ${a(LINK.x, "X (@NaxaYeray)")} o en el ${a(LINK.discord, "Discord")}.` },
+    { claves: ["idioma", "idiomas", "ingles", "english", "espanol", "hablas", "habla"],
+      r: () => "Los directos son en <strong>español e inglés</strong>." },
+    { claves: ["donar", "donacion", "apoyar", "apoyo", "suscrib", "sub", "subs", "bits", "prime", "ayudar"],
+      r: () => `La mejor forma de apoyar es seguir en ${a(LINK.twitch, "Twitch")}, estar en los directos y suscribirte si puedes (también vale Prime Gaming). ¡Compartir sus clips también ayuda mucho!` },
+    { claves: ["que eres", "eres una ia", "eres ia", "eres un bot", "bot", "naxi", "quien te hizo", "como funcionas"],
+      r: () => `Soy NAXI BOT, el asistente de la página de Naxa. Respondo al instante las preguntas más frecuentes. Si no sé algo, te mando al ${a(LINK.discord, "Discord")}.` },
+    { claves: ["67", "six seven", "seis siete"], r: () => "Six seveeen. Sí, aquí también conocemos el meme." },
+    { claves: ["gracias", "thanks", "thx", "grax", "genial", "perfecto", "vale", "ok", "buenisimo"],
+      r: () => "¡De nada! Pásate por el directo y saluda en el chat." },
+    { claves: ["adios", "chao", "bye", "nos vemos", "hasta luego"], r: () => "¡Nos vemos en el directo!" }
+  ];
+  const SUGERENCIAS = ["¿Cuándo es el próximo directo?", "¿Qué rango tiene?", "¿Qué agentes juega?", "¿Qué mouse usa?", "¿Dónde lo sigo?", "¿Cómo lo apoyo?"];
+
+  const normal = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  function responder(texto) {
+    const t = " " + normal(texto) + " ";
+    const palabras = t.trim().split(" ");
+    let mejor = null, puntos = 0;
+    for (const item of NAXI_FAQ) {
+      let p = 0;
+      for (const clave of item.claves) {
+        const k = normal(clave);
+        if (k.includes(" ")) { if (t.includes(" " + k + " ")) p += k.split(" ").length + 0.5; }
+        else if (k.length >= 4 ? palabras.some(w => w.startsWith(k)) : palabras.includes(k)) p += 1;
+      }
+      if (p > puntos) { puntos = p; mejor = item; }
+    }
+    return mejor ? mejor.r() : `Esa no me la sé todavía. Prueba con una de las preguntas de abajo o pregúntale a la comunidad en el ${a(LINK.discord, "Discord")}.`;
+  }
+
+  const bajar = () => { log.scrollTop = log.scrollHeight; };
+  function burbuja(clase, html, esTexto) {
+    const b = document.createElement("div");
+    b.className = "msg " + clase;
+    if (esTexto) b.textContent = html; else b.innerHTML = html;
+    log.append(b); bajar();
+    return b;
+  }
+  let ocupado = false;
+  function preguntar(texto) {
+    texto = texto.trim();
+    if (!texto || ocupado) return;
+    ocupado = true; enviar.disabled = true;
+    burbuja("yo", texto, true);
+    const respuesta = responder(texto);
+    const escribiendo = burbuja("bot escribiendo", "<i></i><i></i><i></i>");
+    escribiendo.setAttribute("aria-label", "NAXI BOT está escribiendo");
+    const espera = reducido.matches ? 150 : 450 + Math.min(respuesta.length * 3, 700);
+    setTimeout(() => {
+      escribiendo.remove();
+      burbuja("bot", respuesta);
+      ocupado = false; enviar.disabled = false;
+    }, espera);
+  }
+
+  cajaChips.innerHTML = SUGERENCIAS.map(q => `<button type="button">${q}</button>`).join("");
+  cajaChips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) preguntar(b.textContent); });
+  form.addEventListener("submit", e => { e.preventDefault(); const q = entrada.value; entrada.value = ""; preguntar(q); });
+  burbuja("bot", "¡Hola! Soy <strong>NAXI BOT</strong>, el asistente de Naxa. Escríbeme tu pregunta o toca una de las de abajo.");
+}
 }
 </script>
 </body>
