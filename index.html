@@ -291,6 +291,7 @@ html.con-mira input,html.con-mira textarea{cursor:text!important}
 .naxi-avatar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .naxi-estado{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted)}
 .naxi-estado::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#2fd47a}
+.naxi-estado.ia::before{background:var(--acento);box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 30%,transparent)}
 .naxi-log{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem;height:clamp(280px,48vh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .msg{max-width:85%;padding:.65rem .9rem;border-radius:16px;line-height:1.5;font-size:.97rem;overflow-wrap:anywhere;animation:msg-entra 260ms var(--ease-out) backwards}
 .msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--text)}
@@ -606,7 +607,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
       <div class="naxi-chat">
         <div class="naxi-cabecera">
           <span class="naxi-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
-          <div><strong translate="no">NAXI BOT</strong><span class="naxi-estado">En línea · responde al instante</span></div>
+          <div><strong translate="no">NAXI BOT</strong><span class="naxi-estado" id="naxi-estado">En línea · responde al instante</span></div>
         </div>
         <div class="naxi-log" id="naxi-log" role="log" aria-live="polite" aria-label="Conversación con NAXI BOT"></div>
         <div class="naxi-chips" id="naxi-chips" role="group" aria-label="Preguntas sugeridas"></div>
@@ -1089,22 +1090,90 @@ document.querySelectorAll(".reveal").forEach(el => {
     { claves: ["adios", "chao", "bye", "nos vemos", "hasta luego"], r: () => "¡Nos vemos en el directo!" }
   ];
   const SUGERENCIAS = ["¿Cuándo es el próximo directo?", "¿Qué rango tiene?", "¿Qué agentes juega?", "¿Qué mouse usa?", "¿Dónde lo sigo?", "¿Cómo lo apoyo?"];
+  // Preguntas que se sugieren después de cada tema (para seguir la conversación)
+  const SIGUIENTES = [
+    [/rango|peak/i, ["¿Cuál es su Riot ID?", "¿Qué agentes juega?", "¿Busca equipo?"]],
+    [/Riot ID/i, ["¿Qué rango tiene?", "¿Cómo juego con él?"]],
+    [/tier S|todos los roles/i, ["¿Qué sensibilidad usa?", "¿Qué rango tiene?"]],
+    [/sensibilidad|DPI/i, ["¿Qué mouse usa?", "¿Con qué entrena aim?"]],
+    [/mouse|gear/i, ["¿Qué sensibilidad usa?", "¿Qué usa para streamear?"]],
+    [/openVaim|KovaaK/i, ["¿Qué sensibilidad usa?", "¿Qué rango tiene?"]],
+    [/próximo directo|transmite en/i, ["¿Está en directo ahora?", "¿Dónde lo sigo?"]],
+    [/encuentras|Discord/i, ["¿Cuándo es el próximo directo?", "¿Cómo lo apoyo?"]]
+  ];
 
+  // --- Modo rápido (sin IA): reconoce palabras clave, también con faltas de ortografía
   const normal = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const casi = (a, b) => {                       // ¿a y b difieren en una letra (o dos letras cambiadas de sitio)?
+    if (a.length === b.length) { const d = [...a].map((c, i) => c !== b[i] ? i : -1).filter(i => i >= 0);
+      if (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true; }
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, dif = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++dif > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return dif + (a.length - i) + (b.length - j) <= 1;
+  };
   function responder(texto) {
     const t = " " + normal(texto) + " ";
     const palabras = t.trim().split(" ");
-    let mejor = null, puntos = 0;
+    const puntuados = [];
     for (const item of NAXI_FAQ) {
       let p = 0;
+      const usadas = new Set();                  // cada palabra cuenta una sola vez por tema
       for (const clave of item.claves) {
         const k = normal(clave);
-        if (k.includes(" ")) { if (t.includes(" " + k + " ")) p += k.split(" ").length + 0.5; }
-        else if (k.length >= 4 ? palabras.some(w => w.startsWith(k)) : palabras.includes(k)) p += 1;
+        if (k.includes(" ")) { if (t.includes(" " + k + " ")) p += k.split(" ").length + 0.5; continue; }
+        let w = palabras.find(w => !usadas.has(w) && (k.length >= 4 ? w.startsWith(k) : w === k));
+        let valor = 1;
+        if (!w && k.length >= 5) { w = palabras.find(w => !usadas.has(w) && w.length >= 4 && casi(w, k)); valor = 0.8; }
+        if (w) { usadas.add(w); p += valor; }
       }
-      if (p > puntos) { puntos = p; mejor = item; }
+      if (p > 0) puntuados.push({ item, p });
     }
-    return mejor ? mejor.r() : `Esa no me la sé todavía. Prueba con una de las preguntas de abajo o pregúntale a la comunidad en el ${a(LINK.discord, "Discord")}.`;
+    puntuados.sort((x, y) => y.p - x.p);
+    if (!puntuados.length) return `Esa no me la sé todavía. Prueba con una de las preguntas de abajo o pregúntale a la comunidad en el ${a(LINK.discord, "Discord")}.`;
+    // Si la pregunta toca dos temas con la misma fuerza ("rango y sensibilidad"), responde ambos
+    const [uno, dos] = puntuados;
+    if (dos && dos.p >= 0.8 && / (y|e|tambien|ademas) /.test(t)) return uno.item.r() + "<br><br>" + dos.item.r();
+    return uno.item.r();
+  }
+
+  // --- Modo IA: pregunta a /api/naxi (Groq, gratis). Si no está disponible, usa el modo rápido.
+  const estado = document.getElementById("naxi-estado");
+  const historial = [];
+  let iaDisponible = location.protocol.startsWith("http");
+  const escapar = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function formatear(texto) {           // texto de la IA -> HTML seguro (negritas, enlaces, listas)
+    const lineas = escapar(texto).split(/\n/);
+    let html = "", enLista = false;
+    for (let l of lineas) {
+      l = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+           .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+      const item = l.match(/^\s*[-*•]\s+(.*)/);
+      if (item) { if (!enLista) { html += "<ul>"; enLista = true; } html += `<li>${item[1]}</li>`; continue; }
+      if (enLista) { html += "</ul>"; enLista = false; }
+      if (l.trim()) html += (html && !html.endsWith("</ul>") ? "<br>" : "") + l;
+    }
+    return html + (enLista ? "</ul>" : "");
+  }
+  const aTexto = html => { const d = document.createElement("div"); d.innerHTML = html.replace(/<br>/g, "\n").replace(/<li>/g, "\n- "); return d.textContent.trim(); };
+  function marcarModo(ia) {
+    estado.classList.toggle("ia", ia);
+    estado.textContent = ia ? "IA en línea" : "En línea · responde al instante";
+  }
+  async function preguntarIA() {
+    const control = new AbortController();
+    const reloj = setTimeout(() => control.abort(), 25000);
+    try {
+      const r = await fetch("/api/naxi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mensajes: historial }), signal: control.signal });
+      if ([404, 405, 501, 503].includes(r.status)) { iaDisponible = false; marcarModo(false); return null; }
+      if (!r.ok) return null;
+      const datos = await r.json();
+      return typeof datos.texto === "string" && datos.texto.trim() ? datos.texto : null;
+    } catch { return null; } finally { clearTimeout(reloj); }
   }
 
   const bajar = () => { log.scrollTop = log.scrollHeight; };
@@ -1115,27 +1184,46 @@ document.querySelectorAll(".reveal").forEach(el => {
     log.append(b); bajar();
     return b;
   }
+  function ponerChips(lista) {
+    cajaChips.innerHTML = lista.map(q => `<button type="button">${escapar(q)}</button>`).join("");
+    cajaChips.scrollLeft = 0;
+  }
+  function chipsPara(textoRespuesta) {
+    const tema = SIGUIENTES.find(([re]) => re.test(textoRespuesta));
+    const extra = tema ? tema[1] : [];
+    ponerChips([...extra, ...SUGERENCIAS.filter(q => !extra.includes(q))].slice(0, 6));
+  }
   let ocupado = false;
-  function preguntar(texto) {
-    texto = texto.trim();
+  async function preguntar(texto) {
+    texto = texto.trim().slice(0, 500);
     if (!texto || ocupado) return;
     ocupado = true; enviar.disabled = true;
     burbuja("yo", texto, true);
-    const respuesta = responder(texto);
+    historial.push({ role: "user", content: texto });
     const escribiendo = burbuja("bot escribiendo", "<i></i><i></i><i></i>");
     escribiendo.setAttribute("aria-label", "NAXI BOT está escribiendo");
-    const espera = reducido.matches ? 150 : 450 + Math.min(respuesta.length * 3, 700);
-    setTimeout(() => {
-      escribiendo.remove();
-      burbuja("bot", respuesta);
-      ocupado = false; enviar.disabled = false;
-    }, espera);
+    const inicio = performance.now();
+    let html = null;
+    if (iaDisponible) {
+      const respuestaIA = await preguntarIA();
+      if (respuestaIA) { html = formatear(respuestaIA); marcarModo(true); historial.push({ role: "assistant", content: respuestaIA }); }
+    }
+    if (!html) {
+      html = responder(texto);
+      historial.push({ role: "assistant", content: aTexto(html) });
+      const espera = (reducido.matches ? 150 : 450 + Math.min(html.length * 2, 600)) - (performance.now() - inicio);
+      if (espera > 0) await new Promise(r => setTimeout(r, espera));
+    }
+    escribiendo.remove();
+    burbuja("bot", html);
+    chipsPara(aTexto(html));
+    ocupado = false; enviar.disabled = false;
   }
 
-  cajaChips.innerHTML = SUGERENCIAS.map(q => `<button type="button">${q}</button>`).join("");
+  ponerChips(SUGERENCIAS);
   cajaChips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) preguntar(b.textContent); });
   form.addEventListener("submit", e => { e.preventDefault(); const q = entrada.value; entrada.value = ""; preguntar(q); });
-  burbuja("bot", "¡Hola! Soy <strong>NAXI BOT</strong>, el asistente de Naxa. Escríbeme tu pregunta o toca una de las de abajo.");
+  burbuja("bot", "¡Hola! Soy <strong>NAXI BOT</strong>, el asistente de Naxa. Pregúntame lo que quieras sobre él, sus directos o Valorant.");
 }
 }
 </script>
