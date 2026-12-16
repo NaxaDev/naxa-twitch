@@ -3,1243 +3,785 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naxa · Streamer venezolano de Valorant</title>
-<meta name="claude:search" content="Página personal de un streamer venezolano de Valorant en Twitch. Presenta quién es con foto, el horario semanal de directos con la hora convertida a la zona del visitante, los juegos con sus logos, las herramientas de stream y aim, y enlaces a Twitch, X, Discord y TikTok con sus logos. Estilo en blanco y negro sobre un fondo animado de líneas topográficas, con modo día y noche, con un arma de Valorant girando en la portada, barra de navegación y menú móvil, tipo landing de creador de contenido.">
-<meta name="description" content="Naxa, streamer venezolano en Twitch. Quién soy, horarios de directo, herramientas que uso y comunidad en Discord.">
-<meta name="theme-color" content="#000000" id="color-tema">
-<script>try{if(localStorage.getItem("naxa-modo")==="dia"){document.documentElement.dataset.modo="dia";document.getElementById("color-tema").content="#f4f3ef"}}catch(e){}</script>
-<meta property="og:title" content="Naxa · Streamer venezolano de Valorant">
-<meta property="og:description" content="Horario de directos, setup y comunidad de Naxa en Twitch.">
+<title>Naxa | Streamer de Valorant y The Finals</title>
+<meta name="description" content="Naxa, streamer venezolano de Valorant y The Finals. Directos lunes, miércoles y viernes a las 7 PM (hora Venezuela) en Twitch.">
+<meta name="theme-color" content="#e5e5e5">
+<script>
+/* Aplica el tema antes de pintar, para que no parpadee */
+(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}
+var d=t?t==="oscuro":matchMedia("(prefers-color-scheme: dark)").matches;
+document.documentElement.dataset.theme=d?"dark":"light";})();
+</script>
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23fff' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<meta property="og:title" content="Naxa | Streamer de Valorant y The Finals">
+<meta property="og:description" content="Directos lunes, miércoles y viernes a las 7 PM (hora Venezuela) en Twitch.">
+<meta property="og:image" content="https://naxa-twitch.vercel.app/imagenes/imagen1.webp">
+<meta property="og:url" content="https://naxa-twitch.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%23d1ffca' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="preload" as="image" href="imagenes/imagen1.webp">
 <style>
-/* ===== Color por sección (se funde al hacer scroll) ===== */
-@property --acento{syntax:'<color>';inherits:true;initial-value:#ffffff}
-html{--acento:#ffffff;transition:--acento 1100ms cubic-bezier(.45,0,.2,1)}
-html[data-tema="amarillo"]{--acento:#ffd21f}
-html[data-tema="morado"]{--acento:#c896ff}
+/* =====================================================================
+   Sistema: el segundo DESIGN.md de Naxa ("brutalist editorial showroom").
+   Lienzo gris cálido, tarjetas blancas, bloques negros invertidos, cero sombras.
+   La tipografía hace todo el trabajo: titulares condensados gigantes.
+   Menta solo en etiquetas; amarillo solo en micro acentos (punto en vivo, selección).
+   ===================================================================== */
 :root{
-  color-scheme:dark;
-  /* ===== Paleta "Topográfico" (colores del video de fondo) ===== */
-  --bg:#000;
-  --inv:#000;          /* texto sobre botones blancos */
-  --solido:#000;       /* fondos de iconos */
-  --base:0 0 0;        /* velos y sombras */
-  --sobre-acento:#000;
-  --surface:rgba(12,12,12,.82);
-  --surface-2:rgba(28,28,28,.92);
-  --text:#f5f5f5;
-  --muted:#a8a8a8;
-  --blanco:#fff;
-  --claro:#d8d8d8;
-  --gris:#7a7a7a;
-  --line:#2e2e2e;
-  --line-2:#4a4a4a;
-  --radius:16px;
-  --nav-h:60px;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"Figtree",system-ui,sans-serif;
-  /* ===== Movimiento ===== */
-  --ease-out:cubic-bezier(.23,1,.32,1);        /* entradas y respuestas */
-  --ease-in-out:cubic-bezier(.77,0,.175,1);    /* cosas que se mueven en pantalla */
-  --ease-drawer:cubic-bezier(.32,.72,0,1);     /* menú móvil */
-  --rapido:160ms;
-  --medio:220ms;
-}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{font-size:87.5%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-tap-highlight-color:transparent}
-body{
-  background:var(--bg);color:var(--text);
-  font:400 1rem/1.6 var(--body);
-  -webkit-font-smoothing:antialiased;overflow-x:clip;
-  text-shadow:0 1px 8px rgb(var(--base) / .85);
-}
-body.menu-abierto{overflow:hidden}
-a,button{touch-action:manipulation}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--blanco);outline-offset:3px;border-radius:8px}
-.icono{width:1.15em;height:1.15em;flex:none;fill:currentColor}
-.saltar{position:absolute;left:1rem;top:-100px;z-index:100;background:var(--blanco);color:var(--inv);padding:.6rem 1rem;border-radius:10px;font-weight:600;text-shadow:none}
-.saltar:focus{top:.75rem}
-
-.bg-video{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;z-index:-2}
-.tinte{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--acento);mix-blend-mode:multiply}
-.velo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(var(--base) / .6),rgb(var(--base) / .72))}
-.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem)}
-h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:1.5rem}
-section{padding:clamp(2.75rem,6vw,4.5rem) 0}
-.kicker{display:inline-flex;align-items:center;gap:.6rem;font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:.8rem}
-.kicker::before{content:"";width:1.6rem;height:2px;border-radius:2px;background:var(--acento)}
-
-/* ===== Barra de navegación ===== */
-.barra{position:sticky;top:0;z-index:50;height:var(--nav-h);border-bottom:1px solid transparent;transition:border-color var(--medio) ease}
-.barra::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(var(--base) / .5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color var(--medio) ease}
-.barra.pegado{border-color:var(--line)}
-.barra.pegado::before,body.menu-abierto .barra::before{background:rgb(var(--base) / .92)}
-.barra .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{font:800 1.35rem var(--display);text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;flex:none}
-.logo::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--blanco);transform:rotate(45deg);transition:transform 500ms var(--ease-in-out)}
-.enlaces{position:relative;display:flex;align-items:center;gap:.15rem;list-style:none;padding:0}
-.enlaces a{position:relative;z-index:1;display:block;text-decoration:none;color:var(--muted);font-weight:500;padding:.5rem .85rem;border-radius:99px;transition:color var(--medio) ease}
-.enlaces a.activo{color:var(--sobre-acento);text-shadow:none}
-.indicador{position:absolute;left:0;top:50%;height:2.4rem;width:0;margin-top:-1.2rem;border-radius:99px;background:var(--acento);opacity:0;transition:transform 300ms var(--ease-in-out),width 300ms var(--ease-in-out),opacity var(--medio) ease;pointer-events:none}
-.der{display:flex;align-items:center;gap:.6rem}
-.nav-cta{display:inline-flex;align-items:center;gap:.5rem;flex:none;min-height:44px;padding:.5rem 1.1rem;border-radius:99px;background:var(--blanco);color:var(--inv);font-weight:600;text-decoration:none;text-shadow:none;transition:transform var(--rapido) var(--ease-out),box-shadow var(--medio) ease}
-.nav-cta .vivo-punto{display:none;width:.5rem;height:.5rem;border-radius:50%;background:#ff3b3b}
-.nav-cta.vivo .vivo-punto{display:block;animation:pulso 1.4s ease-in-out infinite}
-.hamburguesa{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;place-items:center;flex:none;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
-.hamburguesa span,.hamburguesa span::before,.hamburguesa span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform 260ms var(--ease-in-out),background-color 120ms ease}
-.hamburguesa span::before,.hamburguesa span::after{content:"";position:absolute;left:0}
-.hamburguesa span::before{top:-6px}.hamburguesa span::after{top:6px}
-.hamburguesa[aria-expanded="true"] span{background:transparent}
-.hamburguesa[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
-.hamburguesa[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-
-/* ===== Botones ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.4rem;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--line-2);background:rgb(var(--base) / .45);transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease,background-color var(--medio) ease,box-shadow var(--medio) ease}
-.btn.principal{background:var(--blanco);border-color:var(--blanco);color:var(--inv);text-shadow:none}
-.btn:active,.nav-cta:active,.hamburguesa:active,.red:active,.tarjeta a:active{transform:scale(.97)}
-
-/* ===== Portada: Sobre mí ===== */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding-top:clamp(2.5rem,6vw,4.5rem)}
-.hero-texto>*{animation:subir 700ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
-.perfil{animation:aparecer 900ms var(--ease-out) backwards;animation-delay:200ms}
-@keyframes subir{from{opacity:0;transform:translateY(14px)}}
-@keyframes aparecer{from{opacity:0;transform:scale(.96)}}
-.estado{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);padding:.45rem 1rem;border-radius:99px;font-weight:600;font-size:.95rem}
-.punto{width:.6rem;height:.6rem;border-radius:50%;background:var(--gris);flex:none}
-.estado.vivo{border-color:var(--blanco)}
-.estado.vivo .punto{background:#ff3b3b;animation:pulso 1.4s ease-in-out infinite}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,59,59,.6)}70%{box-shadow:0 0 0 .45rem rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
-.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;margin:1.25rem 0 1.1rem;color:var(--blanco)}
-.hero h1 .brillo{background:linear-gradient(100deg,var(--blanco) 20%,var(--gris) 50%,var(--blanco) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:brillo 6s var(--ease-in-out) infinite alternate}
-@keyframes brillo{from{background-position:0% 0}to{background-position:100% 0}}
-.bio{color:var(--claro);font-size:1.05rem;max-width:60ch;text-wrap:pretty}
-.bio+.bio{margin-top:.9rem}
-.bio strong{color:var(--blanco);font-weight:600}
-.datos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;padding:0;list-style:none}
-.datos li{display:inline-flex;align-items:center;gap:.45rem;background:var(--surface);border:1px solid var(--line);padding:.35rem .85rem;border-radius:99px;font-size:.92rem}
-.datos .icono{width:1rem;height:1rem;opacity:.85}
-.botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
-/* Foto de perfil circular con anillo */
-.perfil{position:relative;justify-self:end;width:min(100%,340px);aspect-ratio:1;display:grid;place-items:center}
-.perfil::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);filter:blur(30px);z-index:-1}
-.anillo{position:absolute;inset:0;width:100%;height:100%;animation:girar 60s linear infinite;pointer-events:none}
-.anillo circle{fill:none;stroke:rgba(255,255,255,.45);stroke-width:.35;stroke-dasharray:.6 1.8;stroke-linecap:round}
-.anillo circle+circle{stroke:rgba(255,255,255,.15);stroke-dasharray:none;stroke-width:.2}
-@keyframes girar{to{transform:rotate(360deg)}}
-.foto{position:relative;width:82%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1c1c1c,#050505 70%);box-shadow:0 0 0 6px var(--solido),0 0 0 8px var(--blanco),0 30px 80px rgb(var(--base) / .75);transition:box-shadow var(--medio) ease}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 70%;filter:brightness(1.3) contrast(1.06) saturate(.95);transform:scale(1.18);transform-origin:62% 62%;transition:transform 600ms var(--ease-out)}
-.foto .inicial{font:800 clamp(5rem,14vw,8rem)/1 var(--display);color:var(--blanco)}
-.foto .aviso{position:absolute;bottom:18%;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted)}
-.etiqueta-foto{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;background:var(--blanco);color:var(--inv);text-shadow:none;font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:99px;box-shadow:0 0 0 4px var(--solido);text-decoration:none;transition:transform var(--rapido) var(--ease-out)}
-.etiqueta-foto:active{transform:translateX(-50%) scale(.97)}
-.etiqueta-foto .icono{width:1rem;height:1rem}
-.etiqueta-foto .vivo-punto{display:none;width:.5rem;height:.5rem;border-radius:50%;background:#fff}
-.perfil.vivo .foto{box-shadow:0 0 0 6px var(--solido),0 0 0 8px #ff3b3b,0 0 50px rgba(255,59,59,.35),0 30px 80px rgb(var(--base) / .75)}
-.perfil.vivo .etiqueta-foto{background:#ff3b3b;color:#fff}
-.perfil.vivo .etiqueta-foto .vivo-punto{display:block;animation:pulso 1.4s ease-in-out infinite}
-
-/* ===== Aparición al hacer scroll (escalonada) ===== */
-/* los títulos usan transición; las tarjetas usan animación para no pisar sus propios efectos de hover */
-.reveal>*{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
-.reveal.visible>*{opacity:1;transform:none}
-.reveal:not(.visible) .escalonar>*{opacity:0}
-.reveal.visible .escalonar>*{animation:subir 650ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 55ms + 120ms)}
-
-/* ===== Horario ===== */
-.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
-.dia{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem .85rem;min-height:10.5rem;display:flex;flex-direction:column;gap:.35rem}
-.dia h3{font:600 .95rem var(--body);color:var(--muted);letter-spacing:0}
-.dia .hora{font:700 1.35rem var(--display);color:var(--acento);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dia .local{font-size:.8rem;color:var(--claro);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dia .titulo{font-size:.92rem;line-height:1.35}
-.dia .plat{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--muted);margin-top:auto}
-.dia .plat .icono{width:.9rem;height:.9rem}
-.dia.libre{background:transparent;border-style:dashed}
-.dia.libre h3,.dia.libre .titulo{color:var(--gris)}
-.dia.quizas{border-style:dashed;border-color:var(--line-2);background:rgb(var(--base) / .6)}
-.etiqueta{align-self:flex-start;font-size:.72rem;font-weight:600;padding:.1rem .55rem;border-radius:99px;background:rgba(255,255,255,.14);color:var(--blanco)}
-.dia.hoy{border-color:var(--acento);background:var(--surface-2)}
-.dia.hoy h3{color:var(--acento)}
-.dia.hoy h3::after{content:" · hoy";font-weight:500}
-.proximo{margin-top:1.4rem;color:var(--muted)}
-.proximo strong{color:var(--text)}
-.cuenta{display:inline-block;margin-left:.5rem;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--acento);color:var(--acento);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.nota{font-size:.9rem;color:var(--muted);margin-top:.5rem}
-
-/* ===== Contenido ===== */
-.grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.grupo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
-.grupo h3{font:600 .85rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
-.items{display:grid;gap:.6rem}
-.item{display:flex;align-items:center;gap:.85rem;min-height:56px;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600}
-.item .marca{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none}
-.item .marca .icono,.item .marca img{width:20px;height:20px}
-.item img.wordmark{height:22px;width:auto}
-.item small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
-.idioma{font:700 .75rem var(--display);letter-spacing:.02em}
-
-.nota-grupo{color:var(--muted);font-size:.92rem;margin:-.3rem 0 .8rem}
-/* ===== Setup ===== */
-.sub{font:600 .85rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .9rem}
-.sub:first-of-type{margin-top:0}
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem}
-.tarjeta{position:relative;display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:border-color var(--medio) ease,background-color var(--medio) ease}
-.tarjeta .cabeza{display:flex;align-items:center;gap:.85rem}
-.tarjeta .marca{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none;transition:transform var(--medio) var(--ease-out)}
-.tarjeta .marca .icono,.tarjeta .marca img{width:24px;height:24px}
-.tarjeta h3{font-size:1.2rem}
-.tarjeta h3 a{text-decoration:none;display:inline-block;transition:transform var(--rapido) var(--ease-out)}
-.tarjeta h3 a::before{content:"";position:absolute;inset:0;border-radius:var(--radius)}
-.tarjeta .flecha{position:absolute;top:1.25rem;right:1.25rem;width:18px;height:18px;color:var(--gris);transition:transform var(--medio) var(--ease-out),color var(--medio) ease}
-.tarjeta p{color:var(--muted);font-size:.97rem}
-
-/* ===== Redes ===== */
-.redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.8rem}
-.red{display:flex;align-items:center;gap:.9rem;min-height:72px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem;text-decoration:none;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
-.red .marca{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--solido);border:1px solid var(--line-2);flex:none;transition:background-color var(--medio) ease,color var(--medio) ease,border-color var(--medio) ease}
-.red .marca .icono{width:22px;height:22px}
-.red .nombre{font-weight:600;display:block}
-.red .usuario{color:var(--muted);font-size:.9rem;display:block;overflow-wrap:anywhere}
-.red .flecha{margin-left:auto;width:18px;height:18px;color:var(--gris);flex:none;transition:transform var(--medio) var(--ease-out),color var(--medio) ease}
-
-footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.92rem;background:rgb(var(--base) / .55)}
-footer{padding-top:3rem}
-footer a{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;min-height:44px;transition:color var(--medio) ease}
-
-/* ===== Vandal girando en 3D (dos caras) ===== */
-/* mix-blend-mode: screen hace que el negro de las imágenes sea transparente y se vea el fondo */
-.arma{grid-column:1/-1;position:relative;height:clamp(150px,20vw,270px);margin-top:-.5rem;display:grid;place-items:center;perspective:1400px;pointer-events:none}
-.arma::before,.arma::after{content:"";position:absolute;top:50%;height:1px;width:16%;background:linear-gradient(90deg,transparent,var(--acento));opacity:.5}
-.arma::before{left:0}.arma::after{right:0;transform:scaleX(-1)}
-.flota{width:min(70%,760px);aspect-ratio:1968/560;animation:flotar 5s ease-in-out infinite}
-.giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:girar-arma 14s cubic-bezier(.65,0,.35,1) infinite}
-.giro img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(40,170,255,.45)) drop-shadow(0 18px 24px rgba(0,0,0,.6));backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.giro .atras{transform:rotateY(180deg)}
-@keyframes girar-arma{0%{transform:rotateY(-14deg)}38%{transform:rotateY(14deg)}50%{transform:rotateY(166deg)}88%{transform:rotateY(194deg)}100%{transform:rotateY(346deg)}}
-@keyframes flotar{50%{transform:translateY(-10px)}}
-.credito{position:absolute;right:0;bottom:.2rem;font-size:.75rem;color:var(--gris);pointer-events:auto;text-decoration:none}
-
-/* Venezuela con los colores de la bandera (amarillo, azul, rojo) */
-.vzla{font-weight:700;background:linear-gradient(90deg,#ffcc00 0 33.3%,#3d7bff 33.3% 66.6%,#ff3048 66.6% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.chip-vzla .icono{color:#ffcc00;opacity:1}
-
-/* ===== Modo día ===== */
-html[data-modo="dia"]{
+  --black:#000000; --white:#ffffff; --canvas:#e5e5e5; --mist:#f3f3f3; --ash:#c6c6c6;
+  --smoke:#979797; --slate:#444444; --graphite:#2f2f2f; --mint:#d1ffca; --volt:#fff100;
+  --cond:"Anton","Bebas Neue","Barlow Condensed",Impact,sans-serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r-btn:8px; --r-card:32px; --r-lg:64px; --r-pill:48px; --r-tag:64px;
+  --max:1200px; --pad:clamp(16px,3.5vw,24px);
+  --ease:cubic-bezier(.23,1,.32,1);
+  /* Roles por tema (claro) */
+  --bg:#e5e5e5; --surface:#ffffff; --soft:#f3f3f3; --ink:#000000; --on-ink:#ffffff;
+  --ink-hover:#2f2f2f; --ink-2:#444444; --line:#c6c6c6; --nav-bg:rgba(229,229,229,.86);
   color-scheme:light;
-  --bg:#f4f3ef;--surface:rgba(255,255,255,.82);--surface-2:rgba(255,255,255,.96);
-  --text:#141414;--muted:#575757;--blanco:#141414;--claro:#2c2c2c;--gris:#8a8a8a;
-  --line:#ddd9d0;--line-2:#c2bdb2;
-  --inv:#fff;--solido:#fff;--base:255 255 255;--sobre-acento:#fff;
-  --acento:#141414;
 }
-html[data-modo="dia"][data-tema="amarillo"]{--acento:#b07d00}
-html[data-modo="dia"][data-tema="morado"]{--acento:#7438e0}
-html[data-modo="dia"] .bg-video{filter:invert(1)}                 /* fondo blanco con líneas oscuras */
-html[data-modo="dia"] .tinte{mix-blend-mode:screen}               /* las líneas toman el color de la sección */
-html[data-modo="dia"] .giro img{filter:drop-shadow(0 0 14px rgba(0,140,255,.3)) drop-shadow(0 16px 18px rgba(0,0,0,.22))}
-html[data-modo="dia"] .vzla{background-image:linear-gradient(90deg,#d29b00 0 33.3%,#1f4fd1 33.3% 66.6%,#e0102b 66.6% 100%)}
-html[data-modo="dia"] .chip-vzla .icono{color:#d29b00}
-html[data-modo="dia"] .wordmark,html[data-modo="dia"] img.logo-blanco{filter:invert(1)}  /* logos blancos -> negros */
-html[data-modo="dia"] .foto{background:radial-gradient(circle at 50% 35%,#fff,#e9e6df 70%)}
+/* Modo noche: mismo sistema, superficies grises oscuras; los bloques negros siguen negros */
+:root[data-theme="dark"]{
+  --bg:#161616; --surface:#232323; --soft:#2c2c2c; --ink:#f3f3f3; --on-ink:#000000;
+  --ink-hover:#d9d9d9; --ink-2:#b4b4b4; --line:#555555; --nav-bg:rgba(22,22,22,.86);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);transition:background-color 300ms ease,color 300ms ease;font:500 16px/1.25 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--volt);color:var(--black)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+.ph,.ph-fill{line-height:1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.inv :focus-visible{outline-color:var(--white)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
 
-/* Botón día / noche */
-.modo{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;overflow:hidden;transition:transform var(--rapido) var(--ease-out),border-color var(--medio) ease}
-.modo:active{transform:scale(.97)}
-.modo svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 400ms var(--ease-out),opacity 250ms ease}
-.modo .luna{opacity:0;transform:rotate(-90deg) scale(.6)}
-html[data-modo="dia"] .modo .sol{opacity:0;transform:rotate(90deg) scale(.6)}
-html[data-modo="dia"] .modo .luna{opacity:1;transform:none}
-::view-transition-old(root),::view-transition-new(root){animation-duration:450ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+/* Tipografía */
+.display{font:400 clamp(64px,9.4vw,130px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
+.h-xl{font:400 clamp(48px,6.6vw,80px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
+.h-40{font:500 clamp(28px,3.2vw,40px)/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.mono{font:400 12px/1.6 var(--mono);letter-spacing:-.03em;text-transform:uppercase}
+.slate{color:var(--ink-2)}
+.lead{font-size:18px;line-height:1.33;color:var(--ink-2);max-width:40ch}
 
-/* ===== Mira (cursor) ===== */
-.mira{position:fixed;left:0;top:0;z-index:200;width:0;height:0;pointer-events:none;opacity:0;transition:opacity 200ms ease;--abre:5px;--largo:7px;--color:var(--acento)}
-.mira.activa{opacity:1}
-.mira i{position:absolute;background:var(--color);box-shadow:0 0 0 1px rgb(var(--base) / .85);border-radius:1px;transition:transform 180ms var(--ease-out),background-color 300ms ease}
-.mira .punto{width:2px;height:2px;left:-1px;top:-1px}
-.mira .l{width:var(--largo);height:2px;top:-1px}
-.mira .v{width:2px;height:var(--largo);left:-1px}
-.mira .izq{right:var(--abre)}.mira .der{left:var(--abre)}
-.mira .arr{bottom:var(--abre)}.mira .aba{top:var(--abre)}
-.mira.encima .izq{transform:translateX(-5px)}.mira.encima .der{transform:translateX(5px)}
-.mira.encima .arr{transform:translateY(-5px)}.mira.encima .aba{transform:translateY(5px)}
-.mira.encima{--color:#2fd4ff}
-.mira.disparo .izq{transform:translateX(-9px)}.mira.disparo .der{transform:translateX(9px)}
-.mira.disparo .arr{transform:translateY(-9px)}.mira.disparo .aba{transform:translateY(9px)}
-.mira.disparo i{transition-duration:60ms}
-.mira .onda{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--color);opacity:0;transform:scale(.4)}
-.mira.disparo .onda{animation:onda 380ms var(--ease-out)}
-@keyframes onda{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
-html[data-modo="dia"] .mira i{box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-html[data-modo="dia"] .mira.encima{--color:#0077cc}
-html.con-mira,html.con-mira *{cursor:none!important}
-html.con-mira input,html.con-mira textarea{cursor:text!important}
+/* Componentes base */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--on-ink);border-radius:var(--r-btn);padding:16px 24px;font:500 16px/1 var(--sans);transition:transform 160ms var(--ease),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--ink-hover)}}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1.5px solid var(--ink-2);border-radius:4px;padding:14.5px 16px}
+@media (hover:hover){.btn.ghost:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}}
+.btn.light{background:#fff;color:#000}
+@media (hover:hover){.btn.light:hover{background:var(--mint)}}
+.btn .ph,.btn .ph-fill{font-size:18px}
+.tag,.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:#000;border-radius:var(--r-tag);padding:6px 14px;font:400 12px/1.3 var(--mono);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.badge .dot{display:none;width:8px;height:8px;border-radius:50%;background:#000}
+.badge.live{background:var(--volt)}
+.badge.live .dot{display:block;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:500;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:background-color 160ms ease}
+@media (hover:hover){.link:hover{background:var(--mint);color:#000}}
+.card{background:var(--surface);border-radius:var(--r-card);position:relative;overflow:hidden}
+.inv{background:var(--black);color:var(--white)}
+:root[data-theme="dark"] .inv{box-shadow:inset 0 0 0 1px #2a2a2a}
+.inv .slate,.inv .lead{color:var(--smoke)}
 
-/* ===== NAXI BOT ===== */
-.naxi{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
-.naxi-intro p{color:var(--claro);font-size:1.05rem;max-width:44ch;text-wrap:pretty}
-.naxi-intro .naxi-nota{margin-top:.8rem;color:var(--muted);font-size:.95rem}
-.naxi-chat{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-shadow:none}
-.naxi-cabecera{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
-.naxi-cabecera strong{display:block;font-family:var(--display);letter-spacing:.03em;color:var(--blanco)}
-.naxi-avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--acento);color:var(--sobre-acento);flex:none;transition:background-color 600ms ease}
-.naxi-avatar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.naxi-estado{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted)}
-.naxi-estado::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#2fd47a}
-.naxi-estado.ia::before{background:var(--acento);box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 30%,transparent)}
-.naxi-log{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem;height:clamp(280px,48vh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.msg{max-width:85%;padding:.65rem .9rem;border-radius:16px;line-height:1.5;font-size:.97rem;overflow-wrap:anywhere;animation:msg-entra 260ms var(--ease-out) backwards}
-.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--text)}
-.msg.bot code{font:.88em ui-monospace,Consolas,monospace;background:var(--solido);padding:.1em .35em;border-radius:5px}
-.msg.bot ol,.msg.bot ul{margin:.35rem 0;padding-left:1.25rem}
-.msg.yo{align-self:flex-end;background:var(--acento);color:var(--sobre-acento);border-bottom-right-radius:6px}
-.msg a{color:inherit;font-weight:600;text-decoration-color:var(--acento);text-underline-offset:3px}
-.msg ul{margin:.35rem 0 .15rem;padding-left:1.1rem}
-.msg li+li{margin-top:.15rem}
-@keyframes msg-entra{from{opacity:0;transform:translateY(6px) scale(.98)}}
-.msg.escribiendo{display:inline-flex;gap:4px;padding:.85rem .95rem}
-.msg.escribiendo i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:rebote 1s ease-in-out infinite}
-.msg.escribiendo i:nth-child(2){animation-delay:.15s}.msg.escribiendo i:nth-child(3){animation-delay:.3s}
-@keyframes rebote{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.naxi-form{display:flex;gap:.5rem;padding:.8rem 1.1rem 1.1rem;border-top:1px solid var(--line)}
-.naxi-form input{flex:1;min-height:44px;padding:.6rem .95rem;border-radius:12px;border:1px solid var(--line-2);background:var(--solido);color:var(--text);font:inherit;font-size:16px}
-.naxi-form input::placeholder{color:var(--muted)}
-.naxi-form input:focus-visible{outline:none;border-color:var(--acento)}
-.naxi-form button{width:44px;height:44px;flex:none;border-radius:12px;border:0;background:var(--acento);color:var(--sobre-acento);display:grid;place-items:center;cursor:pointer;transition:transform var(--rapido) var(--ease-out),opacity var(--medio) ease}
-.naxi-form button:active{transform:scale(.97)}
-.naxi-form button:disabled{opacity:.45;cursor:default}
-.naxi-form button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.naxi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:820px){.naxi{grid-template-columns:1fr}.naxi-log{height:clamp(300px,55vh,460px)}}
-@media (prefers-reduced-motion:reduce){.msg,.msg.escribiendo i{animation:none}}
+/* ---------- Navegación: barra alta con cápsula blanca flotante ---------- */
+.nav{position:sticky;top:0;z-index:10;height:96px;background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:16px}
+.nav .brand{font:400 32px/1 var(--cond);letter-spacing:-.01em;text-transform:uppercase}
+.nav .pill{margin:0 auto;background:var(--surface);border-radius:var(--r-pill);padding:6px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{display:block;padding:10px 16px;border-radius:var(--r-pill);font:500 14px/1 var(--sans);color:var(--ink-2);transition:background-color 160ms ease,color 160ms ease}
+@media (hover:hover){.nav ul a:hover{color:var(--ink);background:var(--soft)}}
+.nav ul a.on{background:var(--ink);color:var(--on-ink)}
+.nav .btn{padding:12px 18px;font-size:14px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r-btn);background:var(--surface);place-items:center;transition:transform 160ms var(--ease)}
+.menu-btn:active,.theme-btn:active{transform:scale(.95)}
+.theme-btn{width:44px;height:44px;border-radius:var(--r-btn);background:var(--surface);display:grid;place-items:center;flex:none;transition:transform 160ms var(--ease),background-color 300ms ease}
+.theme-btn .ph{font-size:20px}
+.theme-btn .ph-sun{display:none}
+:root[data-theme="dark"] .theme-btn .ph-sun{display:block}
+:root[data-theme="dark"] .theme-btn .ph-moon{display:none}
+@media (hover:hover){.theme-btn:hover{background:var(--mint);color:#000}}
+.menu-btn .ph{font-size:20px;transition:transform 250ms var(--ease)}
+.nav.open .menu-btn .ph{transform:rotate(180deg)}
+@media (max-width:1020px){
+  .nav{height:72px}
+  .nav .wrap{gap:8px}
+  .nav .pill{display:none;margin:0}
+  .nav .btn{margin-left:auto}
+  .menu-btn{display:grid}
+  .nav.open .pill{display:block;position:absolute;top:72px;left:var(--pad);right:var(--pad);border-radius:var(--r-card);padding:12px;animation:drop 250ms var(--ease)}
+  .nav.open ul{flex-direction:column;gap:2px}
+  .nav.open ul a{font:400 32px/1 var(--cond);text-transform:uppercase;letter-spacing:-.01em;padding:12px 16px;border-radius:20px}
+}
+@media (max-width:400px){.nav .btn span{display:none}.nav .btn{padding:12px 14px}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 
-/* ===== Pulido ===== */
-::selection{background:var(--acento);color:var(--sobre-acento);text-shadow:none}
-html{scrollbar-width:thin;scrollbar-color:var(--line-2) var(--solido)}
-/* barra de progreso de lectura, del color de la sección */
-.progreso{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:var(--acento);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;box-shadow:0 0 12px var(--acento)}
-/* foco de luz que sigue al ratón en tarjetas */
-.spot{background-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--acento) 13%,transparent),transparent 65%)}
-/* próximo directo en el horario */
-.dia.siguiente{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento),0 12px 34px color-mix(in srgb,var(--acento) 18%,transparent)}
-.badge-prox{align-self:flex-start;font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;background:var(--acento);color:var(--sobre-acento);text-shadow:none}
-/* títulos de sección con un subrayado del color de la sección */
-.reveal h2{position:relative;padding-bottom:.6rem}
-.reveal h2::after{content:"";position:absolute;left:0;bottom:0;width:3rem;height:3px;border-radius:3px;background:var(--acento);transform-origin:left;transform:scaleX(0);transition:transform 800ms var(--ease-out) 250ms}
-.reveal.visible h2::after{transform:scaleX(1)}
-/* redes dentro del menú móvil */
-.menu-redes{display:none}
-/* pie de página completo */
-.pie{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
-.pie p{max-width:36ch;margin-top:.6rem;color:var(--muted)}
-.pie h3{font:600 .78rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento);margin-bottom:.4rem}
-.pie ul{list-style:none;padding:0;display:grid}
-.pie-redes{display:flex;flex-wrap:wrap;gap:.5rem}
-.pie-redes a{width:44px;height:44px;justify-content:center;border-radius:12px;border:1px solid var(--line-2);background:var(--solido);transition:background-color var(--medio) ease,color var(--medio) ease,border-color var(--medio) ease,transform var(--rapido) var(--ease-out)}
-.pie-redes a:active{transform:scale(.95)}
-.legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-
-
-/* ===== Hover solo con ratón (en táctil se queda "pegado") ===== */
-@media (hover:hover) and (pointer:fine){
-  .logo:hover::before{transform:rotate(225deg)}
-  .enlaces a:not(.activo):hover{color:var(--text)}
-  .nav-cta:hover{box-shadow:0 6px 24px rgba(255,255,255,.18)}
-  .hamburguesa:hover{border-color:var(--line-2)}
-  .btn:hover{border-color:var(--blanco);background-color:rgb(var(--base) / .65)}
-  .btn.principal:hover{box-shadow:0 10px 30px rgba(255,255,255,.22);background-color:var(--blanco)}
-  .perfil:hover .foto img{transform:scale(1.24)}
-  .tarjeta:hover{border-color:var(--acento);background-color:var(--surface-2)}
-  .tarjeta:hover .marca{transform:scale(1.06)}
-  .tarjeta:hover .flecha,.red:hover .flecha{color:var(--blanco);transform:translate(3px,-3px)}
-  .red:hover{border-color:var(--line-2)}
-  .red:hover .marca{background:var(--acento);color:var(--sobre-acento);border-color:var(--acento)}
-  .red:hover{border-color:var(--acento)}
-  footer a:hover{color:var(--text)}
-  .modo:hover{border-color:var(--line-2)}
-  .pie-redes a:hover{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+/* ---------- Hero: titular gigante + la Vandal como "objeto 3D" ---------- */
+.hero{padding:24px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px}
+.hero h1 span{display:block;animation:rise 900ms var(--ease) both}
+.hero h1 span:nth-child(2){animation-delay:70ms}.hero h1 span:nth-child(3){animation-delay:140ms}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.object{position:relative;height:clamp(260px,34vw,460px);perspective:1400px}
+.object .spin{position:absolute;left:-12%;top:50%;width:135%;transform-style:preserve-3d;animation:float 9s var(--ease) infinite alternate}
+.object img{width:100%;filter:drop-shadow(0 0 0 transparent)}
+@keyframes float{from{transform:translateY(-50%) rotateZ(-24deg) rotateY(-16deg)}to{transform:translateY(-54%) rotateZ(-20deg) rotateY(14deg)}}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:40px}
+.hero-foot .cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.when{display:grid;gap:8px;justify-items:start}
+.when strong{font:400 48px/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
+@media (max-width:860px){
+  .hero-grid,.hero-foot{grid-template-columns:1fr}
+  .object{height:200px;order:-1;margin:0 -8px}
+  .object .spin{left:2%;width:96%}
+  .hero-foot{margin-top:24px;gap:32px}
 }
 
-/* ===== Tablet ===== */
-@media (max-width:960px){
-  .semana{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .grupos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grupos .grupo:last-child{grid-column:1/-1}
+/* ---------- Secciones ---------- */
+section.bay{padding:40px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:24px}
+
+/* Rendimiento: tarjeta blanca grande */
+.perf{border-radius:var(--r-lg);padding:clamp(24px,4vw,56px)}
+.perf .head{margin-bottom:40px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.metric{background:var(--soft);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;min-height:220px}
+.metric b{font:400 clamp(56px,6.6vw,80px)/.9 var(--cond);letter-spacing:-.03em;font-weight:400}
+.metric p{font-size:14px;line-height:1.3;color:var(--ink-2);margin-top:auto}
+.metric.hot{background:#000;color:#fff}
+.metric.hot p{color:var(--smoke)}
+@media (max-width:960px){.metrics{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.metric{padding:20px;min-height:180px;gap:12px}.metric b{font-size:48px}}
+
+/* Conóceme: bloque negro */
+.meet{display:grid;gap:8px;padding:8px;border-radius:var(--r-card)}
+.photo{border-radius:24px;overflow:hidden;height:clamp(240px,34vw,440px);position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.story{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-content:start}
+.story > *{grid-column:1}
+.story .facts{grid-column:2;grid-row:1/span 3;align-self:end}
+.story p{color:var(--smoke);max-width:46ch;font-size:18px;line-height:1.33}
+.story p strong{color:var(--white);font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.facts div{background:var(--graphite);border-radius:20px;padding:16px 20px}
+.facts dt{color:var(--smoke)}
+.facts dd{font-size:18px;margin-top:6px}
+.copy{display:inline-flex;align-items:center;gap:8px;font:inherit;cursor:pointer;transition:transform 160ms var(--ease)}
+.copy:active{transform:scale(.97)}
+.copy .ph{font-size:16px;color:var(--smoke)}
+.copy.done .ph{color:var(--mint)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story .facts{grid-column:1;grid-row:auto}.photo{height:260px}}
+@media (max-width:420px){.facts{grid-template-columns:1fr}}
+
+/* Horario */
+.sched{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.week{padding:12px}
+.slot{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:16px;padding:16px 20px;border-radius:20px}
+.slot + .slot{margin-top:2px}
+.slot .day{font:400 28px/1 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.slot .what{color:var(--ink-2);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.slot .time{font:400 28px/1 var(--cond);text-align:right;font-variant-numeric:tabular-nums}
+.slot .time small{display:block;font:400 12px/1.3 var(--mono);color:var(--ink-2);margin-top:6px;letter-spacing:-.03em}
+.slot.off .day,.slot.off .time,.slot.off .what{color:var(--smoke)}
+.slot.maybe .time{color:var(--ink-2)}
+.slot.next{background:var(--mint);color:#000}
+.slot.next .what,.slot.next .time small,.slot.next .day::after{color:#444}
+.slot.next .badge{background:#000;color:#fff}
+.slot.today .day::after{content:" · hoy";font:400 12px/1 var(--mono);text-transform:uppercase;color:var(--ink-2);vertical-align:6px}
+.count{padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column;gap:16px}
+.count .big{font:400 clamp(64px,8vw,104px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.count p{color:var(--smoke)}
+.count .actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.count .link{color:var(--white)}
+@media (hover:hover){.count .link:hover{background:transparent;color:var(--mint)}}
+.player{margin-top:16px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px}
+.facade .h-xl{max-width:14ch}
+@media (max-width:860px){.sched{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .week{padding:6px}
+  .slot{grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px}
+  .slot .what{grid-column:1;grid-row:2}
+  .slot .time{grid-row:1/3;grid-column:2;font-size:24px}
+  .player{aspect-ratio:auto;min-height:340px}
 }
-/* ===== Móvil: menú desplegable ===== */
-@media (max-width:820px){
-  .hamburguesa{display:grid}
-  .nav-cta .texto-largo{display:none}
-  .indicador{display:none}
-  .menu{position:fixed;left:0;right:0;top:var(--nav-h);bottom:0;overflow-y:auto;overscroll-behavior:contain;background:rgb(var(--base) / .96);padding:1.5rem clamp(1rem,4vw,1.5rem);opacity:0;visibility:hidden;transition:opacity 150ms ease,visibility 0s 150ms}
-  .menu.abierto{opacity:1;visibility:visible;transition:opacity 200ms ease}
-  .enlaces{flex-direction:column;align-items:stretch;gap:.5rem}
-  .enlaces li{opacity:0;transform:translateY(-10px);transition:opacity 120ms ease,transform 120ms ease}
-  .menu.abierto .enlaces li{opacity:1;transform:none;transition:opacity 300ms var(--ease-out),transform 400ms var(--ease-drawer);transition-delay:calc(var(--i,0) * 45ms + 40ms)}
-  .enlaces a{font:700 1.6rem var(--display);color:var(--text);padding:.85rem 1.1rem;border-radius:14px;border:1px solid var(--line)}
-  .enlaces a.activo{background:var(--acento)}
-  .menu-redes{display:flex;gap:.6rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line);opacity:0;transition:opacity 150ms ease}
-  .menu.abierto .menu-redes{opacity:1;transition:opacity 300ms ease 260ms}
-  .menu-redes a{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--solido)}
-  .menu-redes .icono{width:22px;height:22px}
-  .pie{grid-template-columns:1fr 1fr}
-  .pie>div:first-child{grid-column:1/-1}
-  .hero{grid-template-columns:1fr}
-  .perfil{order:-1;justify-self:start;width:240px}
-  .arma{margin-top:0}
-}
-@media (max-width:600px){
-  .semana{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dia{min-height:0}
-  .grupos{grid-template-columns:1fr}
-  .botones .btn{flex:1 1 auto}
-  .perfil{width:200px}
-  .etiqueta-foto{font-size:.78rem;padding:.3rem .75rem}
-}
-/* Movimiento reducido: solo fundidos, sin desplazamientos; el fondo queda quieto */
+
+/* Juegos: bloque negro con selectores */
+.games{border-radius:var(--r-lg);padding:clamp(24px,4vw,56px)}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--graphite);border-radius:var(--r-pill);padding:6px;margin-bottom:40px}
+.tabs button{padding:12px 20px;border-radius:var(--r-pill);color:var(--smoke);font:500 14px/1 var(--sans);transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease)}
+.tabs button:active{transform:scale(.97)}
+.tabs button[aria-selected="true"]{background:var(--white);color:var(--black)}
+@media (hover:hover){.tabs button:not([aria-selected="true"]):hover{color:var(--white)}}
+.view{display:grid}
+.panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;transition:opacity 300ms var(--ease),filter 300ms var(--ease),transform 300ms var(--ease)}
+.panel[hidden]{display:grid;opacity:0;filter:blur(4px);transform:translateY(8px);pointer-events:none;visibility:hidden}
+.panel .media{min-height:220px;display:grid;place-items:center}
+.panel .media .crop{width:112%;max-width:none}
+.panel .media .wm{width:min(460px,100%)}
+.panel .media .word{font:400 clamp(64px,9vw,130px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase;color:var(--graphite)}
+.panel .txt{display:flex;flex-direction:column;gap:16px}
+.panel .txt p{color:var(--smoke);font-size:18px;line-height:1.33}
+.panel .txt p strong{color:var(--white);font-weight:500}
+.agents{display:grid;gap:8px;margin-top:8px}
+.agents div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.agents dt{width:100%;color:var(--smoke)}
+.agents dd{background:var(--graphite);border-radius:var(--r-tag);padding:6px 14px;font-size:14px}
+.agents .s dd{background:var(--mint);color:#000}
+@media (max-width:860px){.panel{grid-template-columns:1fr;gap:24px}.panel .media{min-height:0}.panel .media .crop{width:100%}.tabs{margin-bottom:24px}}
+
+/* Setup: filas en cápsula + tarjetas */
+.acc{display:grid;gap:8px}
+.row-btn{width:100%;display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:var(--r-pill);padding:12px 12px 12px 28px;text-align:left;transition:background-color 200ms ease,color 200ms ease}
+.row-btn .name{font:400 32px/1 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.row-btn .hint{margin-left:auto;font-size:14px;color:var(--ink-2)}
+.row-btn .plus{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:transform 250ms var(--ease),background-color 200ms ease}
+.row-btn .plus .ph{font-size:20px}
+.row-btn[aria-expanded="true"]{background:#000;color:#fff}
+.row-btn[aria-expanded="true"] .hint{color:var(--smoke)}
+.row-btn[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--mint);color:#000}
+@media (hover:hover){.row-btn[aria-expanded="false"]:hover .plus{background:var(--mint)}}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms var(--ease)}
+.acc-body > div{overflow:hidden}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:8px 0 16px}
+.spec{background:var(--surface);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:160px}
+.spec i{font-size:28px;margin-bottom:auto;padding-bottom:20px}
+.spec b{font:500 20px/1.2 var(--sans);letter-spacing:-.02em}
+.spec span{font-size:14px;line-height:1.3;color:var(--ink-2)}
+.spec a{border-bottom:1.5px solid currentColor}
+@media (hover:hover){.spec a:hover{background:var(--mint);color:#000}}
+@media (max-width:640px){.row-btn{padding-left:20px}.row-btn .hint{display:none}.row-btn .plus{margin-left:auto}.row-btn .name{font-size:26px}}
+
+/* NAXI BOT */
+.bot-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px;padding:8px}
+.bot-intro{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.bot-intro .slate{font-size:18px;line-height:1.33}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{background:var(--soft);border-radius:var(--r-tag);padding:10px 16px;font:500 14px/1.2 var(--sans);text-align:left;transition:background-color 160ms ease,transform 160ms var(--ease)}
+.quick button:active{transform:scale(.97)}
+.quick button:disabled{opacity:.5}
+@media (hover:hover){.quick button:hover{background:var(--mint);color:#000}}
+.state{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);margin-top:auto}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.state.on::before{background:var(--ink);box-shadow:0 0 0 3px var(--mint)}
+.chat{display:flex;flex-direction:column;height:560px;background:var(--soft);border-radius:24px;overflow:hidden}
+.log{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{max-width:85%;padding:12px 16px;border-radius:20px;line-height:1.4;font-weight:400;overflow-wrap:anywhere;animation:mIn 260ms var(--ease)}
+.m.bot{align-self:flex-start;background:var(--surface);border-bottom-left-radius:6px}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--on-ink);border-bottom-right-radius:6px}
+.m a{text-decoration:underline;text-underline-offset:3px}
+.m.bot a{background:var(--mint);color:#000;text-decoration:none;padding:0 3px;border-radius:4px}
+.m strong{font-weight:600}
+.m code{font-family:var(--mono);font-size:13px;background:var(--soft);padding:1px 6px;border-radius:4px}
+.m ul,.m ol{padding-left:20px;margin:4px 0}
+.m.wait{display:flex;gap:5px;padding:16px 18px}
+.m.wait i{width:7px;height:7px;border-radius:50%;background:var(--smoke);animation:blink 1s ease-in-out infinite}
+.m.wait i:nth-child(2){animation-delay:.15s}.m.wait i:nth-child(3){animation-delay:.3s}
+@keyframes mIn{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.ask{padding:12px}
+.field{position:relative}
+.field input{width:100%;height:56px;background:var(--surface);border-radius:var(--r-pill);padding:0 64px 0 24px;font:500 16px/1 var(--sans);outline:2px solid transparent;transition:outline-color 160ms ease}
+.field input::placeholder{color:var(--ink-2)}
+.field input:focus{outline-color:var(--ink)}
+.field button{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:var(--r-btn);background:var(--ink);color:var(--on-ink);display:grid;place-items:center;transition:transform 160ms var(--ease),opacity 160ms ease}
+.field button:active{transform:scale(.92)}
+.field button:disabled{opacity:.4}
+@media (max-width:860px){.bot-card{grid-template-columns:1fr}.chat{height:500px}.log{padding:16px}}
+
+/* Redes */
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.s-card{background:var(--surface);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:8px;min-height:240px;transition:background-color 220ms ease,color 220ms ease,transform 220ms var(--ease)}
+.s-card .ph-fill{font-size:36px;margin-bottom:auto}
+.s-card .name{font:400 48px/.9 var(--cond);text-transform:uppercase;letter-spacing:-.03em;margin-top:24px}
+.s-card .handle{color:var(--ink-2)}
+.s-card .go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--mint);color:#000;align-self:flex-start;border-radius:var(--r-tag);padding:6px 14px;font:400 12px/1.3 var(--mono);text-transform:uppercase}
+@media (hover:hover){.s-card:hover{background:#000;color:#fff}.s-card:hover .handle{color:var(--smoke)}}
+.s-card:active{transform:scale(.98)}
+@media (max-width:960px){.socials{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.s-card{min-height:200px;padding:20px}.s-card .name{font-size:40px}}
+
+/* Pie: banda negra con arco superior */
+footer{margin-top:40px;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:64px 0 40px}
+footer .big{font:400 clamp(80px,17vw,220px)/.85 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--graphite);color:var(--smoke);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer nav a{color:var(--white)}
+@media (hover:hover){footer nav a:hover{color:var(--mint)}}
+
+/* Aparición */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 800ms var(--ease),transform 800ms var(--ease)}
+.rv.in{opacity:1;transform:none}
+
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;transition-duration:400ms}
-  .hero-texto>*,.perfil{animation:aparecer-suave 300ms ease both}
-  .anillo,.flota,.giro{animation:none}
-  @keyframes aparecer-suave{from{opacity:0}}
-  .hero h1 .brillo,.estado.vivo .punto,.nav-cta.vivo .vivo-punto{animation:none}
-  .reveal>*{transform:none;transition:opacity 300ms ease}
-  .progreso{display:none}
-  .reveal h2::after{transition:none}
-  .reveal.visible .escalonar>*{animation:aparecer-suave 300ms ease backwards}
-  .indicador,.enlaces li{transition:none}
+  html{scroll-behavior:auto}
+  .object .spin{animation:none;transform:translateY(-50%) rotateZ(-22deg)}
+  .hero h1 span,.m,.nav.open .pill{animation:none}
+  .rv{transform:none;transition:opacity 200ms ease}
+  .badge.live .dot,.m.wait i{animation:none}
+  .panel,.acc-body,.s-card{transition:none}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
-<symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
-<symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
-<symbol id="i-valorant" viewBox="0 0 24 24"><path fill="currentColor" d="M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z"/></symbol>
-<symbol id="i-obsstudio" viewBox="0 0 24 24"><path fill="currentColor" d="M12,24C5.383,24,0,18.617,0,12S5.383,0,12,0s12,5.383,12,12S18.617,24,12,24z M12,1.109 C5.995,1.109,1.11,5.995,1.11,12C1.11,18.005,5.995,22.89,12,22.89S22.89,18.005,22.89,12C22.89,5.995,18.005,1.109,12,1.109z M6.182,5.99c0.352-1.698,1.503-3.229,3.05-3.996c-0.269,0.273-0.595,0.483-0.844,0.78c-1.02,1.1-1.48,2.692-1.199,4.156 c0.355,2.235,2.455,4.06,4.732,4.028c1.765,0.079,3.485-0.937,4.348-2.468c1.848,0.063,3.645,1.017,4.7,2.548 c0.54,0.799,0.962,1.736,0.991,2.711c-0.342-1.295-1.202-2.446-2.375-3.095c-1.135-0.639-2.529-0.802-3.772-0.425 c-1.56,0.448-2.849,1.723-3.293,3.293c-0.377,1.25-0.216,2.628,0.377,3.772c-0.825,1.429-2.315,2.449-3.932,2.756 c-1.244,0.261-2.551,0.059-3.709-0.464c1.036,0.302,2.161,0.355,3.191-0.011c1.381-0.457,2.522-1.567,3.024-2.935 c0.556-1.49,0.345-3.261-0.591-4.54c-0.7-1.007-1.803-1.717-3.002-1.969c-0.38-0.068-0.764-0.098-1.148-0.134 c-0.611-1.231-0.834-2.66-0.528-3.996L6.182,5.99z"/></symbol>
-<symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
-<symbol id="i-arriba" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
-<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="9.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="11.5" r="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 17v3M10 17v3M6 9.5h4"/></symbol><symbol id="i-ram" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v2M10 10.5v2M14 10.5v2M18 10.5v2M5 16v2.5M19 16v2.5"/></symbol><symbol id="i-disco" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M17 17h.01"/></symbol><symbol id="i-mando" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.3 1.2L15 15H9l-2 2.2A2.5 2.5 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 10v3M5.5 11.5h3M16 11h.01M18 13h.01"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4"/></symbol><symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol><symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
-</svg>
+<a class="sr" href="#main">Saltar al contenido</a>
 
-<div class="progreso" id="progreso" aria-hidden="true"></div>
-<div class="mira" id="mira" aria-hidden="true"><i class="punto"></i><i class="l izq"></i><i class="l der"></i><i class="v arr"></i><i class="v aba"></i><span class="onda"></span></div>
-<a class="saltar" href="#contenido-principal">Saltar al contenido</a>
-
-<canvas class="bg-video" id="fondo" aria-hidden="true"></canvas>
-<div class="tinte" aria-hidden="true"></div>
-<div class="velo" aria-hidden="true"></div>
-
-<header class="barra" id="barra">
+<header class="nav">
   <div class="wrap">
-    <a class="logo" href="#sobre-mi" translate="no">Naxa</a>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <ul class="enlaces">
-        <li style="--i:0"><a href="#sobre-mi">Sobre mí</a></li>
-        <li style="--i:1"><a href="#horario">Horario</a></li>
-        <li style="--i:2"><a href="#contenido">Contenido</a></li>
-        <li style="--i:3"><a href="#setup">Setup</a></li>
-        <li style="--i:4"><a href="#redes">Redes</a></li>
-        <li style="--i:5"><a href="#naxi-bot">Naxi Bot</a></li>
-        <li class="indicador" id="indicador" aria-hidden="true"></li>
+    <a class="brand" href="#main">Naxa</a>
+    <div class="pill">
+      <ul>
+        <li><a href="#rendimiento">Rendimiento</a></li>
+        <li><a href="#conoce">Conóceme</a></li>
+        <li><a href="#horario">Horario</a></li>
+        <li><a href="#juegos">Juegos</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#naxi-bot">Naxi Bot</a></li>
       </ul>
-      <div class="menu-redes">
-        <a href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener" aria-label="Twitch"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></a>
-        <a href="https://x.com/NaxaYeray" target="_blank" rel="noopener" aria-label="X"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
-        <a href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener" aria-label="Discord"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></a>
-        <a href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      </div>
-    </nav>
-    <div class="der">
-      <a class="nav-cta" id="nav-cta" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="vivo-punto" aria-hidden="true"></span><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg><span><span class="texto-largo">Ver en </span>Twitch</span></a>
-      <button class="modo" id="modo" aria-label="Cambiar a modo día" aria-pressed="false">
-        <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-      </button>
-      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
+    <a class="btn" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><i class="ph-fill ph-twitch-logo" aria-hidden="true"></i><span>Ver en Twitch</span></a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar a modo noche"><i class="ph ph-moon" aria-hidden="true"></i><i class="ph ph-sun" aria-hidden="true"></i></button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-label="Abrir menú de secciones"><i class="ph ph-caret-down" aria-hidden="true"></i></button>
   </div>
 </header>
 
-<main id="contenido-principal">
-  <!-- ===== Sobre mí (portada) ===== -->
-  <section class="wrap hero" id="sobre-mi" data-tema="blanco">
-    <div class="hero-texto">
-      <div class="estado" id="estado" style="--i:0" aria-live="polite"><span class="punto"></span><span id="estado-texto">Sin directo ahora</span></div>
-      <h1 style="--i:1">Hola, soy <span class="brillo" translate="no">Naxa</span></h1>
-      <p class="bio" style="--i:2">Me llamo <strong>Alejandro</strong>, pero todos me conocen por Naxa. Soy un pequeño streamer venezolano de Valorant y The Finals.</p>
-      <p class="bio" style="--i:3">Tengo dos sueños: crecer en Twitch con una linda comunidad donde todos disfrutemos el tiempo hablando y jugando juntos, y ser el mejor jugador de Valorant de Venezuela.</p>
-      <ul class="datos" style="--i:4">
-        <li class="chip-vzla"><svg class="icono" aria-hidden="true"><use href="#i-pin"/></svg><span class="vzla">Venezuela</span></li>
-        <li><svg class="icono" aria-hidden="true"><use href="#i-valorant"/></svg>Valorant y The Finals</li>
-        <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Lun · Mié · Vie, 7:00&nbsp;PM</li>
-        <li>Español e Inglés</li>
-      </ul>
-      <div class="botones" style="--i:5">
-        <a class="btn principal" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg>Ver el canal</a>
-        <a class="btn" href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg>Unirme al Discord</a>
-      </div>
-    </div>
-    <div class="perfil" id="perfil">
-      <svg class="anillo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="45.5"/></svg>
-      <div class="foto" id="foto">
-        <span class="inicial" aria-hidden="true">N</span>
-        <span class="aviso">Tu foto o avatar aquí</span>
-      </div>
-      <a class="etiqueta-foto" id="etiqueta-foto" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="vivo-punto" aria-hidden="true"></span><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg><span id="etiqueta-texto" translate="no">naxafps</span></a>
-    </div>
-    <div class="arma" id="arma">
-      <div class="flota"><div class="giro">
-        <img src="imagenes/imagen1.webp" width="1400" height="398" alt="Vandal de Valorant con enredaderas y luces azules" decoding="async">
-        <img class="atras" width="1400" height="398" alt="" decoding="async">
-      </div></div>
-    </div>
-  </section>
-
-  <section class="wrap reveal" id="horario" data-tema="amarillo">
-    <span class="kicker">Transmisiones</span>
-    <h2>Horario de directos</h2>
-    <div class="semana escalonar" id="semana"></div>
-    <p class="proximo" id="proximo" aria-live="polite"></p>
-    <p class="nota" id="zona"></p>
-  </section>
-
-  <section class="wrap reveal" id="contenido" data-tema="morado">
-    <span class="kicker">Qué verás</span>
-    <h2>Contenido</h2>
-    <div class="grupos escalonar">
-      <div class="grupo spot" style="--i:0">
-        <h3>Juegos</h3>
-        <p class="nota-grupo">Mis mains ahora mismo son Valorant y The Finals.</p>
-        <div class="items">
-          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-valorant"/></svg></span><span translate="no">Valorant<small>Main · Riot Games</small></span></div>
-          <div class="item"><img class="wordmark" src="imagenes/imagen2.webp" width="131" height="22" alt="The Finals" loading="lazy"></div>
-          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mando"/></svg></span><span translate="no">Overwatch<small>También lo juego</small></span></div>
-          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mando"/></svg></span><span translate="no">Counter-Strike<small>También lo juego</small></span></div>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <h1 class="display"><span>Valorant y</span> <span>The Finals,</span> <span>en directo.</span></h1>
+        <div class="object" aria-hidden="true">
+          <div class="spin"><img src="imagenes/imagen1.webp" width="1400" height="398" alt="" fetchpriority="high"></div>
         </div>
       </div>
-      <div class="grupo spot" style="--i:1">
-        <h3>Entrenamiento de aim</h3>
-        <div class="items">
-          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><span translate="no">openVaim<small>El que más uso para Valorant</small></span></div>
-          <div class="item"><span class="marca"><img src="imagenes/imagen3.svg" width="20" height="20" alt="" loading="lazy"></span><span translate="no">KovaaK's<small>Aim trainer</small></span></div>
-          <div class="item"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><span translate="no">Aimflare<small>Aim trainer</small></span></div>
+      <div class="hero-foot">
+        <div>
+          <span class="badge" id="badge"><span class="dot" aria-hidden="true"></span><span id="badge-text">Próximo directo</span></span>
+          <p class="lead" style="margin-top:16px">Soy Naxa, streamer venezolano. Juego competitivo con el chat, en español e inglés.</p>
+          <div class="cta">
+            <a class="btn" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><i class="ph-fill ph-twitch-logo" aria-hidden="true"></i>Ver en Twitch</a>
+            <a class="btn ghost" href="#horario">Ver horario</a>
+          </div>
         </div>
-      </div>
-      <div class="grupo spot" style="--i:2">
-        <h3>Idiomas del stream</h3>
-        <div class="items">
-          <div class="item"><span class="marca idioma">ES</span>Español</div>
-          <div class="item"><span class="marca idioma">EN</span>Inglés</div>
+        <div class="when">
+          <span class="mono slate">Lunes, miércoles y viernes</span>
+          <strong>7:00 PM</strong>
+          <span class="mono slate">Hora de Venezuela (UTC-4)</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap reveal" id="setup" data-tema="amarillo">
-    <span class="kicker">Setup</span>
-    <h2>Herramientas que uso</h2>
-    <h3 class="sub">Mi PC</h3>
-    <div class="tarjetas escalonar">
-      <article class="tarjeta spot" style="--i:0">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-cpu"/></svg></span><h3><span translate="no">Ryzen 7 3700X</span></h3></div>
-        <p>Procesador AMD de 8 núcleos a 3,6&nbsp;GHz.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:1">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-gpu"/></svg></span><h3><span translate="no">RTX 3060</span></h3></div>
-        <p>Tarjeta gráfica NVIDIA GeForce con 12&nbsp;GB.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:2">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-ram"/></svg></span><h3>16 GB RAM</h3></div>
-        <p>Memoria a 3200&nbsp;MT/s.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:3">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-disco"/></svg></span><h3>2 TB</h3></div>
-        <p>Almacenamiento para juegos y grabaciones.</p>
-      </article>
-    </div>
-    <h3 class="sub">Periféricos</h3>
-    <div class="tarjetas escalonar">
-      <article class="tarjeta spot" style="--i:0">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3><span translate="no">Razer Viper V3 Pro</span></h3></div>
-        <p>Mi mouse. Juego a 0.425 de sensibilidad y 400&nbsp;DPI.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:1">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-teclado"/></svg></span><h3><span translate="no">Redragon Kumara K552</span></h3></div>
-        <p>Mi teclado mecánico.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:2">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-monitor"/></svg></span><h3><span translate="no">Xiaomi Redmi 1A</span></h3></div>
-        <p>Mi monitor de 23,8".</p>
-      </article>
-    </div>
-    <h3 class="sub">Para mis streams</h3>
-    <div class="tarjetas escalonar">
-      <article class="tarjeta spot" style="--i:0">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-obsstudio"/></svg></span><h3><a href="https://obsproject.com" target="_blank" rel="noopener" translate="no">OBS Studio</a></h3></div>
-        <p>El programa con el que transmito y armo mis escenas.</p>
-        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
-      </article>
-      <article class="tarjeta spot" style="--i:1">
-        <div class="cabeza"><span class="marca"><img class="logo-blanco" src="imagenes/imagen4.svg" width="24" height="24" alt="" loading="lazy"></span><h3><a href="https://streamelements.com" target="_blank" rel="noopener" translate="no">StreamElements</a></h3></div>
-        <p>Alertas, overlays y comandos del chat.</p>
-        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
-      </article>
-    </div>
-    <h3 class="sub">Para mejorar mi aim</h3>
-    <div class="tarjetas escalonar">
-      <article class="tarjeta spot" style="--i:0">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3 translate="no">openVaim</h3></div>
-        <span class="badge-prox">El que más uso</span>
-        <p>Mi trainer principal para practicar el aim de Valorant.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:1">
-        <div class="cabeza"><span class="marca"><img src="imagenes/imagen5.svg" width="24" height="24" alt="" loading="lazy"></span><h3><a href="https://www.kovaaks.com" target="_blank" rel="noopener" translate="no">KovaaK's</a></h3></div>
-        <p>Entrenamiento de puntería con escenarios y rutinas.</p>
-        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
-      </article>
-      <article class="tarjeta spot" style="--i:2">
-        <div class="cabeza"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-mira"/></svg></span><h3 translate="no">Aimflare</h3></div>
-        <p>Otra herramienta que uso para practicar el aim.</p>
-      </article>
-      <article class="tarjeta spot" style="--i:3">
-        <div class="cabeza"><span class="marca"><img src="imagenes/imagen6.png" width="24" height="24" alt="" loading="lazy" style="border-radius:5px"></span><h3><a href="https://humanbenchmark.com" target="_blank" rel="noopener" translate="no">Human Benchmark</a></h3></div>
-        <p>Pruebas de reflejos, memoria y otras habilidades básicas para ir mejorando.</p>
-        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal" id="redes" data-tema="morado">
-    <span class="kicker">Comunidad</span>
-    <h2>Dónde encontrarme</h2>
-    <div class="redes escalonar">
-      <a class="red spot" style="--i:0" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></span><span><span class="nombre">Twitch</span><span class="usuario">naxafps</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      <a class="red spot" style="--i:1" href="https://x.com/NaxaYeray" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></span><span><span class="nombre">X</span><span class="usuario">@NaxaYeray</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      <a class="red spot" style="--i:2" href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></span><span><span class="nombre">Discord</span><span class="usuario">Únete a la comunidad</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      <a class="red spot" style="--i:3" href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener"><span class="marca"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></span><span><span class="nombre">TikTok</span><span class="usuario">@naxafps</span></span><svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-    </div>
-  </section>
-
-  <section class="wrap reveal" id="naxi-bot" data-tema="amarillo">
-    <span class="kicker">Asistente</span>
-    <h2>NAXI BOT</h2>
-    <div class="naxi">
-      <div class="naxi-intro">
-        <p>¿Tienes una duda? Pregúntale lo que quieras a NAXI BOT: sobre mí, mis directos, mi setup o cualquier otro tema.</p>
-        <p class="naxi-nota">Si no sabe algo, te manda al Discord para que te ayude la comunidad.</p>
-      </div>
-      <div class="naxi-chat">
-        <div class="naxi-cabecera">
-          <span class="naxi-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
-          <div><strong translate="no">NAXI BOT</strong><span class="naxi-estado" id="naxi-estado">En línea · responde al instante</span></div>
+  <!-- RENDIMIENTO -->
+  <section class="bay" id="rendimiento">
+    <div class="wrap">
+      <div class="card perf rv">
+        <div class="head">
+          <h2 class="h-xl">Rendimiento</h2>
+          <a class="link" href="https://tracker.gg/valorant/profile/riot/naxafps%23281/overview?platform=pc&amp;playlist=competitive&amp;season=d816f426-48ea-f052-117f-9697a155b319" target="_blank" rel="noopener">Perfil completo en Tracker <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         </div>
-        <div class="naxi-log" id="naxi-log" role="log" aria-live="polite" aria-label="Conversación con NAXI BOT"></div>
-        <form class="naxi-form" id="naxi-form" autocomplete="off">
-          <label class="naxi-sr" for="naxi-input">Escribe tu pregunta para NAXI BOT</label>
-          <input id="naxi-input" type="text" maxlength="500" placeholder="Pregúntale algo a NAXI BOT…" enterkeyhint="send">
-          <button type="submit" id="naxi-enviar" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </form>
+        <div class="metrics">
+          <div class="metric"><span class="mono">Rango actual</span><b>Asc 2</b><p>Ascendente 2 en competitivo de Valorant.</p></div>
+          <div class="metric hot"><span class="mono">Mejor rango</span><b>Inm 1</b><p>Inmortal 1, mi peak.</p></div>
+          <div class="metric"><span class="mono">Sensibilidad</span><b>0.425</b><p>En el juego, a 400 DPI.</p></div>
+          <div class="metric"><span class="mono">eDPI</span><b>170</b><p>Sensibilidad por DPI.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONÓCEME -->
+  <section class="bay" id="conoce">
+    <div class="wrap">
+      <div class="inv meet rv">
+        <div class="photo"><img src="imagenes/imagen8.jpg" width="735" height="415" alt="Ilustración de Naxa: primer plano de unos ojos oscuros con pelo blanco" loading="lazy"></div>
+        <div class="story">
+          <h2 class="h-xl">Conóceme</h2>
+          <p>Me llamo Alejandro, tengo 24 años y todos me conocen por <strong>Naxa</strong>. Hago directos de <strong>Valorant</strong> y <strong>The Finals</strong>, y a veces de Overwatch y Counter-Strike.</p>
+          <p>Entreno el aim con openVaim y KovaaK's, y ahora mismo <strong>busco equipo</strong> de Valorant, por hobby.</p>
+          <dl class="facts">
+            <div><dt class="mono">Desde</dt><dd>Venezuela</dd></div>
+            <div><dt class="mono">Idiomas</dt><dd>Español e inglés</dd></div>
+            <div><dt class="mono">Equipo</dt><dd>Buscando, por hobby</dd></div>
+            <div><dt class="mono">Riot ID</dt><dd translate="no"><button class="copy" type="button" data-copy="naxafps#281" aria-label="Copiar Riot ID naxafps#281"><span>naxafps#281</span><i class="ph ph-copy" aria-hidden="true"></i></button></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIO -->
+  <section class="bay" id="horario">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 class="display">Horario</h2>
+        <p class="slate" id="zone">Hora de Venezuela (UTC-4). Cada directo dura unas 3 horas.</p>
+      </div>
+      <div class="sched">
+        <div class="card week rv" id="week"></div>
+        <div class="card inv count rv">
+          <span class="mono">Próximo directo en</span>
+          <p class="big" id="next-clock"></p>
+          <p id="next-text"></p>
+          <div class="actions">
+            <a class="link" id="ics" href="#" download="directos-naxa.ics">Añadir al calendario <i class="ph ph-calendar-plus" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="card inv player rv" id="player">
+        <div class="facade">
+          <span class="tag">Twitch</span>
+          <p class="h-xl">Mira el canal sin salir de aquí</p>
+          <p class="slate">El reproductor se carga solo cuando lo pides.</p>
+          <button class="btn light" id="load-player" type="button"><i class="ph-fill ph-play" aria-hidden="true"></i>Cargar el reproductor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUEGOS -->
+  <section class="bay" id="juegos">
+    <div class="wrap">
+      <div class="inv games rv">
+        <div class="head"><h2 class="display">Juegos</h2></div>
+        <div class="tabs" role="tablist" aria-label="Juegos">
+          <button role="tab" id="t-valo" aria-controls="p-valo" aria-selected="true">Valorant</button>
+          <button role="tab" id="t-finals" aria-controls="p-finals" aria-selected="false" tabindex="-1">The Finals</button>
+          <button role="tab" id="t-ow" aria-controls="p-ow" aria-selected="false" tabindex="-1">Overwatch</button>
+          <button role="tab" id="t-cs" aria-controls="p-cs" aria-selected="false" tabindex="-1">Counter-Strike</button>
+        </div>
+        <div class="view">
+          <div class="panel" role="tabpanel" id="p-valo" aria-labelledby="t-valo">
+            <div class="media"><img class="crop" src="imagenes/imagen1.webp" width="1400" height="398" alt="Vandal de Valorant con enredaderas y luces azules" loading="lazy"></div>
+            <div class="txt">
+              <h3 class="h-40">Mi main</h3>
+              <p>Juego competitivo y voy por <strong>todos los roles</strong>.</p>
+              <dl class="agents">
+                <div class="s"><dt class="mono">Tier S</dt><dd>Reyna</dd><dd>Clove</dd><dd>Waylay</dd><dd>Chamber</dd></div>
+                <div><dt class="mono">Tier A</dt><dd>Sova</dd><dd>Cypher</dd><dd>Deadlock</dd><dd>Vyse</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-finals" aria-labelledby="t-finals" hidden>
+            <div class="media"><img class="wm" src="imagenes/imagen2.webp" width="500" height="85" alt="The Finals" loading="lazy"></div>
+            <div class="txt">
+              <h3 class="h-40">Mi otro main</h3>
+              <p>Partidas por equipos con <strong>todo el escenario destruible</strong>. Lo juego cuando quiero algo más caótico.</p>
+            </div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-ow" aria-labelledby="t-ow" hidden>
+            <div class="media"><span class="word" aria-hidden="true">Overwatch</span></div>
+            <div class="txt"><h3 class="h-40">De vez en cuando</h3><p>También lo juego en directo algunas veces.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="p-cs" aria-labelledby="t-cs" hidden>
+            <div class="media"><span class="word" aria-hidden="true">CS</span></div>
+            <div class="txt"><h3 class="h-40">Para variar</h3><p>Otro shooter que juego a veces, sobre todo para cambiar de aire.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="bay" id="setup">
+    <div class="wrap">
+      <div class="head rv"><h2 class="display">Setup</h2><p class="slate">Con lo que juego, transmito y entreno.</p></div>
+      <div class="acc rv">
+        <div class="acc-item open">
+          <button class="row-btn" aria-expanded="true" aria-controls="a1"><span class="name">Mi PC</span><span class="hint">Ryzen 7 y RTX 3060</span><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span></button>
+          <div class="acc-body" id="a1"><div><div class="specs">
+            <div class="spec"><i class="ph ph-cpu" aria-hidden="true"></i><b>Ryzen 7 3700X</b><span>Procesador AMD de 8 núcleos a 3,6 GHz</span></div>
+            <div class="spec"><i class="ph ph-graphics-card" aria-hidden="true"></i><b>RTX 3060</b><span>Gráfica NVIDIA de 12 GB</span></div>
+            <div class="spec"><i class="ph ph-memory" aria-hidden="true"></i><b>16 GB RAM</b><span>A 3200 MT/s</span></div>
+            <div class="spec"><i class="ph ph-hard-drives" aria-hidden="true"></i><b>2 TB</b><span>Para juegos y grabaciones</span></div>
+          </div></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="row-btn" aria-expanded="false" aria-controls="a2"><span class="name">Periféricos</span><span class="hint">Mouse, teclado y monitor</span><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span></button>
+          <div class="acc-body" id="a2"><div><div class="specs">
+            <div class="spec"><i class="ph ph-mouse" aria-hidden="true"></i><b>Razer Viper V3 Pro</b><span>Mouse. 0.425 a 400 DPI</span></div>
+            <div class="spec"><i class="ph ph-keyboard" aria-hidden="true"></i><b>Redragon Kumara K552</b><span>Teclado mecánico</span></div>
+            <div class="spec"><i class="ph ph-monitor" aria-hidden="true"></i><b>Xiaomi Redmi Display 1A</b><span>Monitor de 23,8"</span></div>
+          </div></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="row-btn" aria-expanded="false" aria-controls="a3"><span class="name">Stream</span><span class="hint">OBS y StreamElements</span><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span></button>
+          <div class="acc-body" id="a3"><div><div class="specs">
+            <div class="spec"><i class="ph ph-broadcast" aria-hidden="true"></i><b><a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a></b><span>Transmito y armo mis escenas</span></div>
+            <div class="spec"><i class="ph ph-bell-ringing" aria-hidden="true"></i><b><a href="https://streamelements.com" target="_blank" rel="noopener">StreamElements</a></b><span>Alertas, overlays y comandos del chat</span></div>
+          </div></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="row-btn" aria-expanded="false" aria-controls="a4"><span class="name">Entreno de aim</span><span class="hint">openVaim y más</span><span class="plus"><i class="ph ph-plus" aria-hidden="true"></i></span></button>
+          <div class="acc-body" id="a4"><div><div class="specs">
+            <div class="spec"><i class="ph ph-crosshair" aria-hidden="true"></i><b>openVaim</b><span>El que más uso para Valorant</span></div>
+            <div class="spec"><i class="ph ph-target" aria-hidden="true"></i><b><a href="https://www.kovaaks.com" target="_blank" rel="noopener">KovaaK's</a></b><span>Escenarios y rutinas</span></div>
+            <div class="spec"><i class="ph ph-lightning" aria-hidden="true"></i><b>Aimflare</b><span>Práctica extra</span></div>
+            <div class="spec"><i class="ph ph-timer" aria-hidden="true"></i><b><a href="https://humanbenchmark.com" target="_blank" rel="noopener">Human Benchmark</a></b><span>Reflejos y memoria</span></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAXI BOT -->
+  <section class="bay" id="naxi-bot">
+    <div class="wrap">
+      <div class="card bot-card rv">
+        <div class="bot-intro">
+          <span class="tag" style="align-self:flex-start">Con IA</span>
+          <h2 class="h-xl">Naxi Bot</h2>
+          <p class="slate">Mi asistente sabe de mis directos, mi setup y mi rango, y también responde sobre cualquier otro tema.</p>
+          <div class="quick" aria-label="Preguntas rápidas">
+            <button type="button">¿Cuándo es el próximo directo?</button>
+            <button type="button">¿Qué rango tiene Naxa?</button>
+            <button type="button">¿Qué sensibilidad usa?</button>
+            <button type="button">¿Qué PC tiene?</button>
+          </div>
+          <span class="state" id="bot-state">Comprobando conexión</span>
+        </div>
+        <div class="chat">
+          <div class="log" id="log" role="log" aria-live="polite"></div>
+          <form class="ask" id="ask">
+            <label class="sr" for="q">Tu pregunta para Naxi Bot</label>
+            <div class="field">
+              <input id="q" type="text" maxlength="500" autocomplete="off" placeholder="Pregunta algo a Naxi Bot">
+              <button id="send" type="submit" aria-label="Enviar"><i class="ph-fill ph-arrow-up" aria-hidden="true"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section class="bay" id="redes">
+    <div class="wrap">
+      <div class="head rv"><h2 class="display">Sígueme</h2></div>
+      <div class="socials">
+        <a class="s-card rv" href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener"><i class="ph-fill ph-twitch-logo" aria-hidden="true"></i><span class="name">Twitch</span><span class="handle">naxafps</span><span class="go">Abrir <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+        <a class="s-card rv" href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener"><i class="ph-fill ph-discord-logo" aria-hidden="true"></i><span class="name">Discord</span><span class="handle">La comunidad</span><span class="go">Unirme <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+        <a class="s-card rv" href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener"><i class="ph-fill ph-tiktok-logo" aria-hidden="true"></i><span class="name">TikTok</span><span class="handle">@naxafps</span><span class="go">Abrir <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+        <a class="s-card rv" href="https://x.com/NaxaYeray" target="_blank" rel="noopener"><i class="ph-fill ph-x-logo" aria-hidden="true"></i><span class="name">X</span><span class="handle">@NaxaYeray</span><span class="go">Abrir <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap pie">
-    <div>
-      <a class="logo" href="#sobre-mi" translate="no">Naxa</a>
-      <p>Streamer venezolano de Valorant y The Finals. Directos lunes, miércoles y viernes a las 7:00&nbsp;PM (hora Venezuela).</p>
+<footer class="inv">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Naxa</p>
+    <div class="row">
+      <span>© <span id="year">2026</span> Naxa. Streamer venezolano.</span>
+      <nav aria-label="Pie de página"><a href="#horario">Horario</a><a href="#juegos">Juegos</a><a href="#setup">Setup</a><a href="#naxi-bot">Naxi Bot</a><a href="#main">Volver arriba</a></nav>
     </div>
-    <div>
-      <h3>Secciones</h3>
-      <ul>
-        <li><a href="#horario">Horario</a></li>
-        <li><a href="#contenido">Contenido</a></li>
-        <li><a href="#setup">Setup</a></li>
-        <li><a href="#naxi-bot">Naxi Bot</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Sígueme</h3>
-      <div class="pie-redes">
-        <a href="https://www.twitch.tv/naxafps" target="_blank" rel="noopener" aria-label="Twitch"><svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg></a>
-        <a href="https://x.com/NaxaYeray" target="_blank" rel="noopener" aria-label="X"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></a>
-        <a href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener" aria-label="Discord"><svg class="icono" aria-hidden="true"><use href="#i-discord"/></svg></a>
-        <a href="https://www.tiktok.com/@naxafps" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icono" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap legal">
-    <span>© <span id="anio"></span> Naxa. Hecho por un streamer venezolano.</span>
-    <a href="#sobre-mi"><svg class="icono" aria-hidden="true"><use href="#i-arriba"/></svg>Volver arriba</a>
   </div>
 </footer>
 
 <script>
-{
-/* ===== EDITA SOLO ESTA PARTE ===== */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ===== Horario ===== */
 const CONFIG = {
-  enVivo: false,          // cambia a true cuando estés en directo
-  duracionHoras: 3,       // cuánto suele durar un directo (para el aviso "en directo" automático)
-  foto: "imagenes/imagen7.jpg",       // nombre del archivo de tu foto, por ejemplo "foto.jpg" (vacío = letra N)
-  // dia: 0 = domingo, 1 = lunes ... 6 = sábado
-  // hora: en formato 24h, HORA DE VENEZUELA (19:00 = 7:00 PM)
-  // tentativo: true = día "por confirmar"
+  enVivo: false,
+  duracionHoras: 3,
   horario: [
-    { dia: 1, hora: "19:00", titulo: "Valorant con el chat", plataforma: "Twitch" },
-    { dia: 3, hora: "19:00", titulo: "Valorant con el chat", plataforma: "Twitch" },
-    { dia: 5, hora: "19:00", titulo: "Stream de viernes", plataforma: "Twitch" },
-    { dia: 0, hora: "19:00", titulo: "Stream de domingo", plataforma: "Twitch", tentativo: true }
+    { dia: 1, hora: "19:00", titulo: "Valorant con el chat" },
+    { dia: 3, hora: "19:00", titulo: "Valorant con el chat" },
+    { dia: 5, hora: "19:00", titulo: "Stream de viernes" },
+    { dia: 0, hora: "19:00", titulo: "Stream de domingo", tentativo: true }
   ]
 };
-/* ================================== */
-
-const reducido = matchMedia("(prefers-reduced-motion:reduce)");
-
-// ===== Mira como cursor (solo con ratón) =====
-(() => {
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  const mira = document.getElementById("mira");
-  const raiz = document.documentElement;
-  const objetivo = "a, button, [role=button], label, summary, .dia, .tarjeta, .item";
-  let x = -100, y = -100, pendiente = false, tiempoDisparo;
-  const pintar = () => { mira.style.transform = `translate3d(${x}px,${y}px,0)`; pendiente = false; };
-  addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    x = e.clientX; y = e.clientY;
-    if (!raiz.classList.contains("con-mira")) raiz.classList.add("con-mira");
-    mira.classList.add("activa");
-    mira.classList.toggle("encima", !!e.target.closest?.(objetivo));
-    if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); }
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => mira.classList.remove("activa"));
-  addEventListener("blur", () => mira.classList.remove("activa"));
-  addEventListener("pointerdown", e => {
-    if (e.pointerType !== "mouse" || reducido.matches) return;
-    mira.classList.remove("disparo"); void mira.offsetWidth; mira.classList.add("disparo");
-    clearTimeout(tiempoDisparo); tiempoDisparo = setTimeout(() => mira.classList.remove("disparo"), 380);
-  });
-})();
-
-// Foto
-if (CONFIG.foto) {
-  const img = new Image();
-  img.alt = "Foto de Naxa"; img.width = 720; img.height = 897; img.fetchPriority = "high";
-  img.onload = () => { document.querySelector("#foto .inicial").remove(); document.querySelector("#foto .aviso").remove(); };
-  img.src = CONFIG.foto;
-  document.getElementById("foto").prepend(img);
+const OFFSET = -4, DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"], ORDER = [1,2,3,4,5,6,0];
+const now0 = new Date(), todayVE = new Date(now0.getTime() + OFFSET * 3600e3).getUTCDay();
+const sameZone = now0.getTimezoneOffset() === -OFFSET * 60;
+const fmt12 = (h, m) => `${(h % 12) || 12}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`;
+function nextDate(e, from) {
+  const [hh, mm] = e.hora.split(":").map(Number), base = new Date(from + OFFSET * 3600e3), add = (e.dia - base.getUTCDay() + 7) % 7;
+  let t = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + add, hh - OFFSET, mm);
+  if (t < from) t += 7 * 864e5; return new Date(t);
 }
-
-// La cara trasera de la Vandal reutiliza la misma imagen (no se guarda dos veces)
-document.querySelector(".giro .atras").src = document.querySelector(".giro img").src;
-
-// ===== Fondo topográfico: líneas de nivel animadas, dibujadas con código (sin video) =====
-(() => {
-  const lienzo = document.getElementById("fondo");
-  const ctx = lienzo.getContext("2d", { alpha: false });
-  // Ruido de Perlin 3D (x, y, tiempo)
-  const P = new Uint8Array(512);
-  { const p = [...Array(256).keys()]; let semilla = 20251;
-    for (let i = 255; i > 0; i--) { semilla = (semilla * 16807) % 2147483647; const k = semilla % (i + 1); [p[i], p[k]] = [p[k], p[i]]; }
-    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
-  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
-  const lerp = (t, a, b) => a + t * (b - a);
-  const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
-  function ruido(x, y, z) {
-    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
-    x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
-    const u = fade(x), v = fade(y), w = fade(z);
-    const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
-    return lerp(w,
-      lerp(v, lerp(u, grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z)), lerp(u, grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z))),
-      lerp(v, lerp(u, grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1)), lerp(u, grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1))));
-  }
-  const CELDA = 10, ESCALA = 1 / 560, PASO = 0.13;
-  let ancho = 0, alto = 0, columnas = 0, filas = 0, campo = new Float32Array(0);
-  function medir() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = lienzo.clientWidth, h = lienzo.clientHeight;
-    if (w === ancho && Math.abs(h - alto) < 80 && campo.length) return false;
-    ancho = w; alto = h;
-    lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    columnas = Math.ceil(w / CELDA) + 1; filas = Math.ceil(h / CELDA) + 1;
-    campo = new Float32Array(columnas * filas);
-    return true;
-  }
-  function dibujar(t) {
-    const z = t * 0.045;
-    for (let j = 0; j < filas; j++) for (let i = 0; i < columnas; i++) {
-      const x = i * CELDA * ESCALA, y = j * CELDA * ESCALA;
-      campo[j * columnas + i] = ruido(x, y, z) + 0.28 * ruido(x * 2.1 + 7, y * 2.1 + 3, z * 1.3);
-    }
-    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, ancho, alto);
-    ctx.beginPath();
-    for (let j = 0; j < filas - 1; j++) for (let i = 0; i < columnas - 1; i++) {
-      const a = campo[j * columnas + i], b = campo[j * columnas + i + 1], c = campo[(j + 1) * columnas + i + 1], d = campo[(j + 1) * columnas + i];
-      const min = Math.min(a, b, c, d), max = Math.max(a, b, c, d);
-      const x0 = i * CELDA, y0 = j * CELDA;
-      for (let n = Math.ceil(min / PASO); n * PASO <= max; n++) {
-        const L = n * PASO;
-        const caso = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
-        if (caso === 0 || caso === 15) continue;
-        const arriba = [x0 + CELDA * (L - a) / (b - a), y0], derecha = [x0 + CELDA, y0 + CELDA * (L - b) / (c - b)];
-        const abajo = [x0 + CELDA * (L - d) / (c - d), y0 + CELDA], izquierda = [x0, y0 + CELDA * (L - a) / (d - a)];
-        const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
-        switch (caso) {
-          case 1: case 14: seg(izquierda, abajo); break;
-          case 2: case 13: seg(abajo, derecha); break;
-          case 3: case 12: seg(izquierda, derecha); break;
-          case 4: case 11: seg(arriba, derecha); break;
-          case 6: case 9: seg(arriba, abajo); break;
-          case 7: case 8: seg(izquierda, arriba); break;
-          case 5: seg(izquierda, arriba); seg(abajo, derecha); break;
-          case 10: seg(arriba, derecha); seg(izquierda, abajo); break;
-        }
-      }
-    }
-    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6; ctx.lineJoin = ctx.lineCap = "round";
-    ctx.stroke();
-  }
-  let ultimo = 0;
-  const inicio = performance.now() - 40000;
-  function bucle(ahora) {
-    if (ahora - ultimo >= 33) { ultimo = ahora; medir(); dibujar((ahora - inicio) / 1000); }
-    if (!reducido.matches) requestAnimationFrame(bucle);
-  }
-  medir(); dibujar(40);
-  if (!reducido.matches) requestAnimationFrame(bucle);
-  addEventListener("resize", () => { if (medir() && reducido.matches) dibujar(40); });
-  reducido.addEventListener?.("change", () => { if (!reducido.matches) requestAnimationFrame(bucle); });
-})();
-
-const OFFSET_VE = -4; // Venezuela: UTC-4 todo el año
-const nombres = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-const orden = [1,2,3,4,5,6,0];
-const ahora = new Date();
-const hoyVE = new Date(ahora.getTime() + OFFSET_VE * 3600e3).getUTCDay();
-
-const fmt12 = (h, m) => `${(h % 12) || 12}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`;
-const fmtLocal = d => d.toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" });
-const mismaZona = ahora.getTimezoneOffset() === -OFFSET_VE * 60;
-const iconoPlat = p => p.toLowerCase() === "twitch" ? '<svg class="icono" aria-hidden="true"><use href="#i-twitch"/></svg>' : "";
-
-function proximaFecha(e, desdeMs) {
-  const [hh, mm] = e.hora.split(":").map(Number);
-  const base = new Date(desdeMs + OFFSET_VE * 3600e3);
-  const dias = (e.dia - base.getUTCDay() + 7) % 7;
-  let t = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + dias, hh - OFFSET_VE, mm);
-  if (t < desdeMs) t += 7 * 864e5;
-  return new Date(t);
-}
-
-// Semana
-const diaSiguiente = (() => {
-  let mejor = null;
-  CONFIG.horario.filter(e => !e.tentativo).forEach(e => { const f = proximaFecha(e, ahora.getTime()); if (!mejor || f < mejor.f) mejor = { e, f }; });
-  return mejor ? mejor.e.dia : -1;
-})();
-document.getElementById("semana").innerHTML = orden.map((d, i) => {
-  const e = CONFIG.horario.find(h => h.dia === d);
-  const clases = "dia spot" + (e ? (e.tentativo ? " quizas" : "") : " libre") + (d === hoyVE ? " hoy" : "") + (e && d === diaSiguiente ? " siguiente" : "");
-  if (!e) return `<div class="${clases}" style="--i:${i}"><h3>${nombres[d]}</h3><div class="titulo">Sin directo</div></div>`;
-  const [hh, mm] = e.hora.split(":").map(Number);
-  const fl = proximaFecha(e, ahora.getTime() - 864e5);
-  const otroDia = fl.getDay() !== d ? nombres[fl.getDay()].slice(0,3).toLowerCase() + " " : "";
-  const local = mismaZona ? "" : `<div class="local">Tu hora: ${otroDia}${fmtLocal(fl)}</div>`;
-  return `<div class="${clases}" style="--i:${i}">
-    <h3>${nombres[d]}</h3>
-    ${e.tentativo ? '<span class="etiqueta">Por confirmar</span>' : ""}${d === diaSiguiente ? '<span class="badge-prox">Próximo</span>' : ""}
-    <div class="hora">${fmt12(hh, mm)}</div>${local}
-    <div class="titulo">${e.titulo}</div>
-    <div class="plat">${iconoPlat(e.plataforma)}${e.plataforma}</div>
-  </div>`;
+const sure = CONFIG.horario.filter(e => !e.tentativo);
+const upcoming = n => sure.reduce((b, e) => { const f = nextDate(e, n); return !b || f < b.f ? { e, f } : b; }, null);
+const nextDay = upcoming(now0.getTime())?.e.dia;
+document.getElementById("week").innerHTML = ORDER.map(d => {
+  const e = CONFIG.horario.find(x => x.dia === d), today = d === todayVE ? " today" : "";
+  if (!e) return `<div class="slot off${today}"><span class="day">${DAYS[d]}</span><span class="what">Descanso</span><span class="time">-</span></div>`;
+  const [hh, mm] = e.hora.split(":").map(Number), isNext = d === nextDay;
+  const badge = isNext ? '<span class="badge">Próximo</span>' : e.tentativo ? '<span class="badge">Por confirmar</span>' : "";
+  const fl = nextDate(e, now0.getTime() - 864e5);
+  const local = sameZone ? "" : `<small>Tu hora: ${fl.getDay() !== d ? DAYS[fl.getDay()].slice(0,3).toLowerCase() + " " : ""}${fl.toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" })}</small>`;
+  return `<div class="slot${e.tentativo ? " maybe" : ""}${isNext ? " next" : ""}${today}"><span class="day">${DAYS[d]}</span><span class="what">${e.titulo}${badge}</span><span class="time">${fmt12(hh, mm)}${local}</span></div>`;
 }).join("");
+if (!sameZone) document.getElementById("zone").textContent = `Hora de Venezuela (UTC-4). Debajo de cada hora ves la tuya (${Intl.DateTimeFormat().resolvedOptions().timeZone}).`;
 
-// ¿En directo?
-const duracion = CONFIG.duracionHoras * 3600e3;
-const enFranja = CONFIG.horario.some(e => {
-  if (e.tentativo) return false;
-  const inicio = proximaFecha(e, ahora.getTime() - duracion);
-  return inicio <= ahora && ahora - inicio < duracion;
-});
-if (CONFIG.enVivo || enFranja) {
-  document.getElementById("estado").classList.add("vivo");
-  document.getElementById("nav-cta").classList.add("vivo");
-  document.getElementById("perfil").classList.add("vivo");
-  document.getElementById("etiqueta-texto").textContent = "EN DIRECTO";
-  document.getElementById("estado-texto").textContent = CONFIG.enVivo ? "En directo ahora" : "Debería estar en directo ahora";
+const dur = CONFIG.duracionHoras * 3600e3;
+const live = CONFIG.enVivo || sure.some(e => { const i = nextDate(e, now0.getTime() - dur); return i <= now0 && now0 - i < dur; });
+function paintNext() {
+  const n = Date.now(), s = upcoming(n); if (!s) return;
+  const dVE = new Date(s.f.getTime() + OFFSET * 3600e3).getUTCDay(), nVE = new Date(n + OFFSET * 3600e3).getUTCDay();
+  const when = dVE === nVE ? "hoy" : dVE === (nVE + 1) % 7 ? "mañana" : "el " + DAYS[dVE].toLowerCase();
+  const [hh, mm] = s.e.hora.split(":").map(Number), left = s.f - n;
+  const d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 3600e3), m = Math.floor(left % 3600e3 / 60e3);
+  document.getElementById("next-text").textContent = `Próximo directo ${when} a las ${fmt12(hh, mm)} en Twitch.`;
+  document.getElementById("next-clock").textContent = d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+  if (!live) document.getElementById("badge-text").textContent = `Próximo directo: ${when}, ${fmt12(hh, mm)}`;
 }
+if (live) { document.getElementById("badge").classList.add("live"); document.getElementById("badge-text").textContent = "En directo ahora"; }
+paintNext(); setInterval(paintNext, 30e3);
+document.getElementById("year").textContent = now0.getFullYear();
 
-// Próximo directo
-const confirmados = CONFIG.horario.filter(e => !e.tentativo);
-const prox = document.getElementById("proximo");
-function pintarProximo() {
-  const n = Date.now();
-  let sig = null;
-  confirmados.forEach(e => {
-    const f = proximaFecha(e, n);
-    if (!sig || f < sig.f) sig = { e, f };
-  });
-  if (!sig) { prox.textContent = ""; return; }
-  const diaVE = new Date(sig.f.getTime() + OFFSET_VE * 3600e3).getUTCDay();
-  const nVE = new Date(n + OFFSET_VE * 3600e3).getUTCDay();
-  const cuando = diaVE === nVE ? "hoy" : (diaVE === (nVE + 1) % 7 ? "mañana" : "el " + nombres[diaVE].toLowerCase());
-  const [hh, mm] = sig.e.hora.split(":").map(Number);
-  const falta = sig.f - n;
-  const d = Math.floor(falta / 864e5), h = Math.floor(falta % 864e5 / 3600e3), m = Math.floor(falta % 3600e3 / 60e3);
-  const resto = d ? `${d} d ${h} h` : (h ? `${h} h ${m} min` : `${m} min`);
-  prox.innerHTML = `Próximo directo: <strong>${cuando} a las ${fmt12(hh, mm)}</strong> (hora Venezuela) en ${sig.e.plataforma}.<span class="cuenta">Faltan ${resto}</span>`;
-}
-pintarProximo();
-setInterval(pintarProximo, 30e3);
+/* ===== Aparición y sección activa (IntersectionObserver, sin escuchar el scroll) ===== */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + "ms"; seen.observe(el); });
+const links = new Map([...document.querySelectorAll(".nav ul a")].map(a => [a.getAttribute("href").slice(1), a]));
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, id) => a.classList.toggle("on", id === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+links.forEach((a, id) => spy.observe(document.getElementById(id)));
 
-const zonaVisitante = Intl.DateTimeFormat().resolvedOptions().timeZone || "tu zona";
-document.getElementById("zona").textContent = mismaZona
-  ? "Horarios en hora de Venezuela (UTC-4)."
-  : `Horarios en hora de Venezuela (UTC-4). Debajo de cada hora, la hora para ti (${zonaVisitante}).`;
-document.getElementById("anio").textContent = ahora.getFullYear();
-
-// ===== Modo día / noche =====
-const botonModo = document.getElementById("modo");
-function pintarBotonModo() {
-  const dia = document.documentElement.dataset.modo === "dia";
-  botonModo.setAttribute("aria-pressed", String(dia));
-  botonModo.setAttribute("aria-label", dia ? "Cambiar a modo noche" : "Cambiar a modo día");
-  document.getElementById("color-tema").content = dia ? "#f4f3ef" : "#000000";
-}
-function cambiarModo() {
-  const raiz = document.documentElement;
-  if (raiz.dataset.modo === "dia") delete raiz.dataset.modo; else raiz.dataset.modo = "dia";
-  try { localStorage.setItem("naxa-modo", raiz.dataset.modo === "dia" ? "dia" : "noche"); } catch (e) {}
-  pintarBotonModo();
-}
-botonModo.addEventListener("click", () => {
-  if (document.startViewTransition && !reducido.matches) document.startViewTransition(cambiarModo);
-  else cambiarModo();
-});
-pintarBotonModo();
-
-// ===== Barra de navegación =====
-const barra = document.getElementById("barra");
-const menu = document.getElementById("menu");
-const boton = document.getElementById("hamburguesa");
-const indicador = document.getElementById("indicador");
-const movil = matchMedia("(max-width:820px)");
-
-function cerrarMenu() {
-  menu.classList.remove("abierto");
-  boton.setAttribute("aria-expanded", "false");
-  boton.setAttribute("aria-label", "Abrir menú");
-  document.body.classList.remove("menu-abierto");
-}
-boton.addEventListener("click", () => {
-  const abrir = !menu.classList.contains("abierto");
-  menu.classList.toggle("abierto", abrir);
-  boton.setAttribute("aria-expanded", String(abrir));
-  boton.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
-  document.body.classList.toggle("menu-abierto", abrir);
-});
-menu.querySelectorAll("a").forEach(a => a.addEventListener("click", ev => {
-  const abierto = menu.classList.contains("abierto");
-  cerrarMenu();
-  if (!abierto) return;
-  ev.preventDefault();
-  const destino = document.querySelector(a.getAttribute("href"));
-  setTimeout(() => destino.scrollIntoView({ behavior: reducido.matches ? "auto" : "smooth" }), 0);
-}));
-addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); boton.focus(); } });
-movil.addEventListener("change", e => { if (!e.matches) cerrarMenu(); moverIndicador(); });
-
-addEventListener("scroll", () => barra.classList.toggle("pegado", scrollY > 10), { passive: true });
-
-// Píldora blanca que se desliza hasta la sección activa
-const links = [...menu.querySelectorAll("a")];
-let activo = null;
-function moverIndicador() {
-  if (!activo || movil.matches) { indicador.style.opacity = "0"; return; }
-  indicador.style.width = activo.offsetWidth + "px";
-  indicador.style.transform = `translateX(${activo.offsetLeft}px)`;
-  indicador.style.opacity = "1";
-}
-// Sección actual: la que cruza la línea del 45% de la pantalla (o la última al llegar al final)
-const secciones = [...document.querySelectorAll("main section")];
-let seccionActual = null, pendiente = false;
-function actualizarSeccion() {
-  pendiente = false;
-  const linea = innerHeight * 0.45;
-  let actual = secciones[0];
-  for (const sec of secciones) if (sec.getBoundingClientRect().top <= linea) actual = sec;
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) actual = secciones[secciones.length - 1];
-  if (actual === seccionActual) return;
-  seccionActual = actual;
-  document.documentElement.dataset.tema = actual.dataset.tema || "blanco";
-  activo = links.find(a => a.getAttribute("href") === "#" + actual.id) || null;
-  links.forEach(a => a.classList.toggle("activo", a === activo));
-  moverIndicador();
-}
-addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizarSeccion); } }, { passive: true });
-actualizarSeccion();
-
-// Barra de progreso de lectura
-const progreso = document.getElementById("progreso");
-function pintarProgreso() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progreso.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-}
-addEventListener("scroll", pintarProgreso, { passive: true });
-pintarProgreso();
-
-// Foco de luz que sigue al ratón (solo con ratón)
-if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  addEventListener("pointermove", ev => {
-    const el = ev.target.closest && ev.target.closest(".spot");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
-    el.style.setProperty("--my", (ev.clientY - r.top) + "px");
-  }, { passive: true });
-  document.addEventListener("pointerout", ev => {
-    const el = ev.target.closest && ev.target.closest(".spot");
-    if (el && !el.contains(ev.relatedTarget)) { el.style.removeProperty("--mx"); el.style.removeProperty("--my"); }
-  });
-}
-document.fonts && document.fonts.ready.then(moverIndicador);
-addEventListener("resize", () => { seccionActual = null; actualizarSeccion(); });
-
-// Aparición escalonada de secciones
-const io = new IntersectionObserver(entradas => {
-  entradas.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
-  });
-}, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
-document.querySelectorAll(".reveal").forEach(el => {
-  [...el.children].forEach((c, i) => { if (!c.style.getPropertyValue("--i")) c.style.setProperty("--i", Math.min(i, 3)); });
-  io.observe(el);
-});
-
-// ===== NAXI BOT: responde las preguntas frecuentes (todo en la página, sin servidor) =====
-// Para añadir o cambiar respuestas, edita la lista NAXI_FAQ: "claves" son palabras que activan la respuesta.
+/* ===== Modo noche / día ===== */
 {
-  const log = document.getElementById("naxi-log");
-  const form = document.getElementById("naxi-form");
-  const entrada = document.getElementById("naxi-input");
-  const enviar = document.getElementById("naxi-enviar");
-  const LINK = {
-    twitch: "https://www.twitch.tv/naxafps", discord: "https://discord.gg/D4zcZFPrw", x: "https://x.com/NaxaYeray",
-    tiktok: "https://www.tiktok.com/@naxafps", instagram: "https://www.instagram.com/angelfall_eyes",
-    tracker: "https://tracker.gg/valorant/profile/riot/naxafps%23281/overview?platform=pc&playlist=competitive&season=d816f426-48ea-f052-117f-9697a155b319", konect: "https://konect.gg/naxafps"
-  };
-  const a = (url, texto) => `<a href="${url}" target="_blank" rel="noopener">${texto}</a>`;
+  const root = document.documentElement, btn = document.getElementById("theme-btn"), meta = document.querySelector('meta[name="theme-color"]');
+  const paint = () => { const dark = root.dataset.theme === "dark"; meta.content = dark ? "#161616" : "#e5e5e5"; btn.setAttribute("aria-label", dark ? "Cambiar a modo día" : "Cambiar a modo noche"); btn.setAttribute("aria-pressed", dark); };
+  const apply = dark => { root.dataset.theme = dark ? "dark" : "light"; paint(); };
+  paint();
+  btn.addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    try { localStorage.setItem("tema", dark ? "oscuro" : "claro"); } catch {}
+    if (document.startViewTransition && !reduce.matches) document.startViewTransition(() => apply(dark)); else apply(dark);
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { let saved = null; try { saved = localStorage.getItem("tema"); } catch {} if (!saved) apply(e.matches); });
+}
 
-  const siguiente = () => {
-    const n = Date.now(); let sig = null;
-    confirmados.forEach(e => { const f = proximaFecha(e, n); if (!sig || f < sig.f) sig = { e, f }; });
-    return sig;
-  };
-  const enDirecto = () => {
-    const n = Date.now();
-    return CONFIG.enVivo || confirmados.some(e => { const i = proximaFecha(e, n - duracion); return i <= n && n - i < duracion; });
-  };
-  function textoProximo() {
-    const sig = siguiente();
-    if (!sig) return `Ahora mismo no hay directos programados. Entra al ${a(LINK.discord, "Discord")} para enterarte.`;
-    const n = Date.now();
-    const diaVE = new Date(sig.f.getTime() + OFFSET_VE * 3600e3).getUTCDay();
-    const nVE = new Date(n + OFFSET_VE * 3600e3).getUTCDay();
-    const cuando = diaVE === nVE ? "hoy" : (diaVE === (nVE + 1) % 7 ? "mañana" : "el " + nombres[diaVE].toLowerCase());
-    const [hh, mm] = sig.e.hora.split(":").map(Number);
-    const falta = sig.f - n;
-    const d = Math.floor(falta / 864e5), h = Math.floor(falta % 864e5 / 3600e3), m = Math.floor(falta % 3600e3 / 60e3);
-    const resto = d ? `${d} d ${h} h` : (h ? `${h} h ${m} min` : `${m} min`);
-    const local = mismaZona ? "" : ` Para ti (${zonaVisitante}) es a las <strong>${fmtLocal(sig.f)}</strong>.`;
-    return `El próximo directo es <strong>${cuando} a las ${fmt12(hh, mm)}</strong> (hora Venezuela) en ${a(LINK.twitch, "Twitch")}: ${sig.e.titulo}. Faltan ${resto}.${local}`;
-  }
-  function textoHorario() {
-    const lista = orden.map(d => CONFIG.horario.find(e => e.dia === d)).filter(Boolean).map(e => {
-      const [hh, mm] = e.hora.split(":").map(Number);
-      return `<li><strong>${nombres[e.dia]}</strong> · ${fmt12(hh, mm)}${e.tentativo ? " (por confirmar)" : ""}</li>`;
-    }).join("");
-    return `Naxa transmite en ${a(LINK.twitch, "Twitch")}, en hora de Venezuela (UTC-4):<ul>${lista}</ul>${mismaZona ? "" : "En la sección Horario ves cada hora convertida a tu zona."}`;
-  }
+/* ===== Menú móvil ===== */
+{
+  const nav = document.querySelector(".nav"), btn = document.getElementById("menu-btn");
+  const set = open => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Cerrar menú de secciones" : "Abrir menú de secciones"); };
+  btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+  nav.querySelectorAll("ul a").forEach(a => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) set(false); });
+}
 
-  const NAXI_FAQ = [
-    { claves: ["hola", "buenas", "hey", "holi", "saludos", "que tal", "epa", "klk", "hello", "hi"],
-      r: () => "¡Hola! Soy NAXI BOT, el asistente de Naxa. Pregúntame por el horario, el próximo directo, su rango, sus agentes o su setup." },
-    { claves: ["en vivo", "en directo", "directo ahora", "esta en directo", "esta en vivo", "live", "transmitiendo", "streameando"],
-      r: () => enDirecto() ? `¡Sí! Naxa debería estar en directo ahora mismo. Entra en ${a(LINK.twitch, "twitch.tv/naxafps")}.` : `Ahora mismo no está en directo. ${textoProximo()}` },
-    { claves: ["proximo", "siguiente", "cuando", "hoy", "manana", "falta", "a que hora"], r: textoProximo },
-    { claves: ["horario", "dias", "hora", "semana", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "stream", "streams", "transmite", "transmites"], r: textoHorario },
-    { claves: ["rango", "rank", "elo", "inmortal", "immortal", "ascendente", "ascendant", "peak", "nivel"],
-      r: () => `Su rango actual en Valorant es <strong>Ascendente 2</strong> y su peak es <strong>Inmortal 1</strong>. Puedes ver sus partidas en ${a(LINK.tracker, "Tracker.gg")}.` },
-    { claves: ["riot id", "riot", "id", "tag", "agregar", "agregame", "add", "nick", "usuario", "cuenta"],
-      r: () => "Su Riot ID es <strong>naxafps#281</strong>." },
-    { claves: ["agente", "agentes", "main", "mains", "personaje", "rol", "roles", "duelista", "controlador", "iniciador", "centinela", "reyna", "clove", "waylay", "chamber", "sova", "cypher", "deadlock", "vyse", "tier list"],
-      r: () => "Naxa juega todos los roles: duelista, controlador, iniciador y centinela. Sus favoritos (tier S) son <strong>Reyna, Clove, Waylay y Chamber</strong>, y en tier A tiene a <strong>Sova, Cypher, Deadlock y Vyse</strong>." },
-    { claves: ["juego", "juegos", "juegas", "juega", "valorant", "the finals", "finals", "fps", "overwatch", "ow", "counter", "counter strike", "cs", "cs2", "csgo"],
-      r: () => "Sus mains ahora mismo son <strong>Valorant</strong> (con el grind de rankeds) y <strong>The Finals</strong>, que son los que más está profundizando. También juega <strong>Overwatch</strong> y <strong>Counter-Strike</strong>." },
-    { claves: ["pc", "specs", "especificaciones", "procesador", "cpu", "ryzen", "grafica", "gpu", "rtx", "nvidia", "ram", "memoria", "almacenamiento", "disco", "componentes", "computadora", "ordenador", "fps en"],
-      r: () => "Su PC: procesador <strong>AMD Ryzen 7 3700X</strong>, gráfica <strong>NVIDIA GeForce RTX 3060 de 12 GB</strong>, <strong>16 GB de RAM</strong> a 3200 MT/s y unos <strong>2 TB</strong> de almacenamiento." },
-    { claves: ["mouse", "raton", "teclado", "monitor", "perifericos", "periferico", "gear", "equipo"],
-      r: () => `Su gear: mouse <strong>Razer Viper V3 Pro</strong>, teclado <strong>Redragon Kumara K552</strong> y monitor <strong>Xiaomi Redmi Display 1A de 23,8"</strong>. Lo tienes todo en su ${a(LINK.konect, "Konect")}.` },
-    { claves: ["sensibilidad", "sens", "dpi", "edpi", "cm 360", "cm360"],
-      r: () => "Naxa juega con sensibilidad <strong>0.425 a 400 DPI</strong> (eDPI 170), la misma en todos sus juegos y aim trainers." },
-    { claves: ["mira", "crosshair", "config", "configuracion", "resolucion", "audifonos", "cascos", "headset"],
-      r: () => `Ese dato todavía no lo tengo. Pregúntaselo a Naxa en el directo o en el ${a(LINK.discord, "Discord")} y seguro te lo cuenta.` },
-    { claves: ["aim", "punteria", "entren", "trainer", "openvaim", "open vaim", "vaim", "kovaak", "kovaaks", "aimflare", "human benchmark", "reflejos", "mejorar", "practica"],
-      r: () => "El que más usa para practicar Valorant es <strong>openVaim</strong>. También entrena en <strong>KovaaK's</strong> y <strong>Aimflare</strong>, y usa <strong>Human Benchmark</strong> para los reflejos." },
-    { claves: ["setup", "obs", "programa", "programas", "streamelements", "overlay", "alertas", "herramientas", "software"],
-      r: () => "Para sus directos usa <strong>OBS Studio</strong> para transmitir y armar escenas, y <strong>StreamElements</strong> para alertas, overlays y comandos del chat." },
-    { claves: ["redes", "red social", "seguir", "sigo", "twitch", "tiktok", "twitter", "x", "instagram", "insta", "ig", "link", "links", "enlace", "tracker"],
-      r: () => `Aquí lo encuentras:<ul><li>${a(LINK.twitch, "Twitch")}: naxafps</li><li>${a(LINK.tiktok, "TikTok")}: @naxafps</li><li>${a(LINK.x, "X")}: @NaxaYeray</li><li>${a(LINK.instagram, "Instagram")}: @angelfall_eyes</li><li>${a(LINK.discord, "Discord")}: la comunidad</li></ul>` },
-    { claves: ["youtube", "kick", "facebook"],
-      r: () => `Por ahora Naxa no está en esa plataforma. Transmite en ${a(LINK.twitch, "Twitch")} y sube clips a ${a(LINK.tiktok, "TikTok")}.` },
-    { claves: ["discord", "comunidad", "servidor", "server", "unirme", "unirse"],
-      r: () => `¡Únete a la comunidad en ${a(LINK.discord, "Discord")}! Ahí se avisan los directos y se arman partidas.` },
-    { claves: ["quien", "quien es", "sobre el", "sobre ti", "biografia", "presentate", "de donde", "pais", "venezuela", "venezolano", "edad", "anos", "cuantos anos", "nombre", "alejandro"],
-      r: () => "Naxa es Alejandro, un streamer venezolano de 24 años. Sus mains son Valorant (competitivo) y The Finals, y también juega Overwatch y Counter-Strike. Tiene dos sueños: crecer en Twitch con una linda comunidad y ser el mejor jugador de Valorant de Venezuela." },
-    { claves: ["busc", "equipo", "team", "busca equipo", "looking for team", "lft", "duo", "partner", "frelaay", "jugar con", "jugar contigo", "partida", "party"],
-      r: () => `Naxa no está en ningún equipo de Valorant: está <strong>buscando uno por puro hobby</strong> (looking for team). Su duo es <strong>Frelaay</strong>. Si quieres jugar con él, entra al ${a(LINK.discord, "Discord")} y pásate por los directos.` },
-    { claves: ["colab", "colaboracion", "colaborar", "contacto", "contactar", "negocio", "sponsor", "patrocinio", "marca", "email", "correo", "trabajo"],
-      r: () => `Para colaboraciones o contacto, escríbele por ${a(LINK.x, "X (@NaxaYeray)")} o en el ${a(LINK.discord, "Discord")}.` },
-    { claves: ["idioma", "idiomas", "ingles", "english", "espanol", "hablas", "habla"],
-      r: () => "Los directos son en <strong>español e inglés</strong>." },
-    { claves: ["donar", "donacion", "apoyar", "apoyo", "suscrib", "sub", "subs", "bits", "prime", "ayudar"],
-      r: () => `La mejor forma de apoyar es seguir en ${a(LINK.twitch, "Twitch")}, estar en los directos y suscribirte si puedes (también vale Prime Gaming). ¡Compartir sus clips también ayuda mucho!` },
-    { claves: ["que eres", "eres una ia", "eres ia", "eres un bot", "bot", "naxi", "quien te hizo", "como funcionas"],
-      r: () => `Soy NAXI BOT, el asistente de la página de Naxa. Respondo al instante las preguntas más frecuentes. Si no sé algo, te mando al ${a(LINK.discord, "Discord")}.` },
-    { claves: ["67", "six seven", "seis siete"], r: () => "Six seveeen. Sí, aquí también conocemos el meme." },
-    { claves: ["gracias", "thanks", "thx", "grax", "genial", "perfecto", "vale", "ok", "buenisimo"],
-      r: () => "¡De nada! Pásate por el directo y saluda en el chat." },
-    { claves: ["adios", "chao", "bye", "nos vemos", "hasta luego"], r: () => "¡Nos vemos en el directo!" }
-  ];
-  // --- Modo rápido (sin IA): reconoce palabras clave, también con faltas de ortografía
-  const normal = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
-  const casi = (a, b) => {                       // ¿a y b difieren en una letra (o dos letras cambiadas de sitio)?
-    if (a.length === b.length) { const d = [...a].map((c, i) => c !== b[i] ? i : -1).filter(i => i >= 0);
-      if (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true; }
-    if (Math.abs(a.length - b.length) > 1) return false;
-    let i = 0, j = 0, dif = 0;
-    while (i < a.length && j < b.length) {
-      if (a[i] === b[j]) { i++; j++; continue; }
-      if (++dif > 1) return false;
-      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
-    }
-    return dif + (a.length - i) + (b.length - j) <= 1;
-  };
-  function responder(texto) {
-    const t = " " + normal(texto) + " ";
-    const palabras = t.trim().split(" ");
-    const puntuados = [];
-    for (const item of NAXI_FAQ) {
-      let p = 0;
-      const usadas = new Set();                  // cada palabra cuenta una sola vez por tema
-      for (const clave of item.claves) {
-        const k = normal(clave);
-        if (k.includes(" ")) { if (t.includes(" " + k + " ")) p += k.split(" ").length + 0.5; continue; }
-        let w = palabras.find(w => !usadas.has(w) && (k.length >= 4 ? w.startsWith(k) : w === k));
-        let valor = 1;
-        if (!w && k.length >= 5) { w = palabras.find(w => !usadas.has(w) && w.length >= 4 && casi(w, k)); valor = 0.8; }
-        if (w) { usadas.add(w); p += valor; }
-      }
-      if (p > 0) puntuados.push({ item, p });
-    }
-    puntuados.sort((x, y) => y.p - x.p);
-    if (!puntuados.length) return `Esa no me la sé todavía. Prueba a preguntarlo de otra forma o pregúntale a la comunidad en el ${a(LINK.discord, "Discord")}.`;
-    // Si la pregunta toca dos temas con la misma fuerza ("rango y sensibilidad"), responde ambos
-    const [uno, dos] = puntuados;
-    if (dos && dos.p >= 0.8 && / (y|e|tambien|ademas) /.test(t)) return uno.item.r() + "<br><br>" + dos.item.r();
-    return uno.item.r();
-  }
+/* ===== Copiar Riot ID ===== */
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+  const label = b.querySelector("span"), icon = b.querySelector(".ph"), old = label.textContent;
+  b.classList.add("done"); label.textContent = "Copiado"; icon.className = "ph ph-check";
+  setTimeout(() => { b.classList.remove("done"); label.textContent = old; icon.className = "ph ph-copy"; }, 1600);
+}));
 
-  // --- Modo IA: pregunta a /api/naxi (Groq, gratis). Si no está disponible, usa el modo rápido.
-  const estado = document.getElementById("naxi-estado");
-  const historial = [];
-  let iaDisponible = location.protocol.startsWith("http");
-  const escapar = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  function formatear(texto) {           // texto de la IA -> HTML seguro (negritas, cursivas, código, enlaces, listas)
-    const lineas = escapar(texto).split(/\n/);
-    let html = "", lista = null;
-    const cerrar = () => { if (lista) { html += `</${lista}>`; lista = null; } };
-    for (let l of lineas) {
-      l = l.replace(/`([^`]+)`/g, "<code>$1</code>")
-           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+/* ===== Calendario (.ics con los directos fijos, repetidos cada semana) ===== */
+{
+  const first = upcoming(Date.now()), codes = ["SU","MO","TU","WE","TH","FR","SA"];
+  if (first) {
+    const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const byday = [...new Set(sure.map(e => { const [hh] = e.hora.split(":").map(Number); return codes[(e.dia + (hh - OFFSET >= 24 ? 1 : 0)) % 7]; }))].join(",");
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Naxa//Directos//ES","BEGIN:VEVENT",
+      "UID:directos-naxafps@naxa-twitch.vercel.app","DTSTAMP:" + stamp(new Date()),"DTSTART:" + stamp(first.f),
+      "DURATION:PT" + CONFIG.duracionHoras + "H","RRULE:FREQ=WEEKLY;BYDAY=" + byday,
+      "SUMMARY:Directo de Naxa en Twitch","URL:https://www.twitch.tv/naxafps",
+      "DESCRIPTION:Valorant y The Finals en directo. https://www.twitch.tv/naxafps","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    document.getElementById("ics").href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  } else document.getElementById("ics").remove();
+}
+
+/* ===== Reproductor de Twitch (se carga al pedirlo) ===== */
+document.getElementById("load-player").addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = `https://player.twitch.tv/?channel=naxafps&parent=${location.hostname}&autoplay=true`;
+  f.title = "Directo de naxafps en Twitch"; f.allowFullscreen = true; f.allow = "autoplay; fullscreen";
+  document.getElementById("player").replaceChildren(f);
+});
+
+/* ===== Juegos: selectores (pestañas accesibles) ===== */
+{
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const pick = t => tabs.forEach(x => {
+    const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n);
+    });
+  });
+}
+
+/* ===== Setup: acordeón ===== */
+document.querySelectorAll(".row-btn").forEach(b => b.addEventListener("click", () => {
+  const open = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", !open); b.closest(".acc-item").classList.toggle("open", !open);
+}));
+
+/* ===== NAXI BOT (misma IA: /api/naxi) ===== */
+{
+  const log = document.getElementById("log"), form = document.getElementById("ask"), q = document.getElementById("q"), send = document.getElementById("send"), state = document.getElementById("bot-state");
+  const history = []; let ai = location.protocol.startsWith("http"), busy = false;
+  const esc = t => t.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  function md(text) {
+    const lines = esc(text).split(/\n/); let html = "", list = null;
+    const close = () => { if (list) { html += `</${list}>`; list = null; } };
+    for (let l of lines) {
+      l = l.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
            .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g, "$1<em>$2</em>")
            .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-      const vineta = l.match(/^\s*[-*•]\s+(.*)/), numero = l.match(/^\s*\d+[.)]\s+(.*)/);
-      const tipo = vineta ? "ul" : numero ? "ol" : null;
-      if (tipo) { if (lista !== tipo) { cerrar(); html += `<${tipo}>`; lista = tipo; } html += `<li>${(vineta || numero)[1]}</li>`; continue; }
-      cerrar();
-      if (l.trim()) html += (html && !/<\/(ul|ol)>$/.test(html) ? "<br>" : "") + l;
+      const ul = l.match(/^\s*[-*•]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/), type = ul ? "ul" : ol ? "ol" : null;
+      if (type) { if (list !== type) { close(); html += `<${type}>`; list = type; } html += `<li>${(ul || ol)[1]}</li>`; continue; }
+      close(); if (l.trim()) html += (html && !/<\/(ul|ol)>$/.test(html) ? "<br>" : "") + l;
     }
-    cerrar();
-    return html;
+    close(); return html;
   }
-  const aTexto = html => { const d = document.createElement("div"); d.innerHTML = html.replace(/<br>/g, "\n").replace(/<li>/g, "\n- "); return d.textContent.trim(); };
-  function marcarModo(ia) {
-    estado.classList.toggle("ia", ia);
-    estado.textContent = ia ? "IA en línea" : "En línea · responde al instante";
+  const setState = (txt, on) => { state.textContent = txt; state.classList.toggle("on", !!on); };
+  setState(ai ? "IA en línea" : "Abre la web publicada para usar la IA", ai);
+  function bubble(cls, html, plain) {
+    const b = document.createElement("div"); b.className = "m " + cls;
+    plain ? b.textContent = html : b.innerHTML = html; log.append(b); log.scrollTop = log.scrollHeight; return b;
   }
-  async function preguntarIA() {
-    const control = new AbortController();
-    const reloj = setTimeout(() => control.abort(), 55000);
+  async function askAI() {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 55000);
     try {
-      const r = await fetch("/api/naxi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mensajes: historial }), signal: control.signal });
-      if ([404, 405, 501, 503].includes(r.status)) { iaDisponible = false; marcarModo(false); return null; }
+      const r = await fetch("/api/naxi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mensajes: history }), signal: c.signal });
+      if ([404,405,501,503].includes(r.status)) { ai = false; setState("IA no disponible ahora", false); return null; }
+      if (r.status === 429) return "limite";
       if (!r.ok) return null;
-      const datos = await r.json();
-      return typeof datos.texto === "string" && datos.texto.trim() ? datos.texto : null;
-    } catch { return null; } finally { clearTimeout(reloj); }
+      const d = await r.json(); return typeof d.texto === "string" && d.texto.trim() ? d.texto : null;
+    } catch { return null; } finally { clearTimeout(t); }
   }
-
-  const bajar = () => { log.scrollTop = log.scrollHeight; };
-  function burbuja(clase, html, esTexto) {
-    const b = document.createElement("div");
-    b.className = "msg " + clase;
-    if (esTexto) b.textContent = html; else b.innerHTML = html;
-    log.append(b); bajar();
-    return b;
-  }
-  let ocupado = false;
-  async function preguntar(texto) {
-    texto = texto.trim().slice(0, 500);
-    if (!texto || ocupado) return;
-    ocupado = true; enviar.disabled = true;
-    burbuja("yo", texto, true);
-    historial.push({ role: "user", content: texto });
-    const escribiendo = burbuja("bot escribiendo", "<i></i><i></i><i></i>");
-    escribiendo.setAttribute("aria-label", "NAXI BOT está escribiendo");
-    const inicio = performance.now();
-    let html = null;
-    if (iaDisponible) {
-      const respuestaIA = await preguntarIA();
-      if (respuestaIA) { html = formatear(respuestaIA); marcarModo(true); historial.push({ role: "assistant", content: respuestaIA }); }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = q.value.trim().slice(0, 500); if (!text || busy) return;
+    q.value = ""; busy = true; send.disabled = true; document.querySelectorAll(".quick button").forEach(b => b.disabled = true);
+    bubble("me", text, true); history.push({ role: "user", content: text });
+    const wait = bubble("bot wait", "<i></i><i></i><i></i>"); wait.setAttribute("aria-label", "Naxi Bot está escribiendo");
+    const r = ai ? await askAI() : null; wait.remove();
+    if (r && r !== "limite") { setState("IA en línea", true); history.push({ role: "assistant", content: r }); bubble("bot", md(r)); }
+    else {
+      history.pop();
+      bubble("bot", r === "limite"
+        ? "Estoy recibiendo muchas preguntas a la vez. Espera un minuto y vuelve a intentarlo."
+        : 'No pude responder esta vez. Prueba otra vez en un momento o pregunta en el <a href="https://discord.gg/D4zcZFPrw" target="_blank" rel="noopener">Discord</a>.');
     }
-    if (!html) {
-      html = responder(texto);
-      historial.push({ role: "assistant", content: aTexto(html) });
-      const espera = (reducido.matches ? 150 : 450 + Math.min(html.length * 2, 600)) - (performance.now() - inicio);
-      if (espera > 0) await new Promise(r => setTimeout(r, espera));
-    }
-    escribiendo.remove();
-    burbuja("bot", html);
-    ocupado = false; enviar.disabled = false;
-  }
-
-  form.addEventListener("submit", e => { e.preventDefault(); const q = entrada.value; entrada.value = ""; preguntar(q); });
-  burbuja("bot", `¡Hola! Soy <strong>NAXI BOT</strong>, el asistente de Naxa. Pregúntame lo que quieras, sobre él o sobre cualquier tema. Y si quieres verlo en vivo: ${a(LINK.twitch, "twitch.tv/naxafps")}.`);
-}
+    busy = false; send.disabled = false; document.querySelectorAll(".quick button").forEach(b => b.disabled = false); q.focus();
+  });
+  document.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => {
+    if (busy) return; q.value = b.textContent; form.requestSubmit();
+  }));
+  bubble("bot", "¡Hola! Soy <strong>Naxi Bot</strong>, el asistente de Naxa. Pregúntame lo que quieras, sobre él o sobre cualquier tema.");
 }
 </script>
 </body>
